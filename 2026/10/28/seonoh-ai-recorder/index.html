@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="밍피디의 개발노트">
+    <title>구독료 없는 AI 녹음기? 서앤오 AI 캡슐 - 밍피디의 개발노트</title>
+    <meta name="author" content="밍피디">
+    
+        <meta name="keywords" content="개발,developer,">
+    
+    
+        <link rel="icon" href="https://mingpd.github.io/assets/images/favicon.png">
+    
+    
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
+    
+    <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →  \n\n별도 구독료 없이 자체 GPU 서버로 AI 전사·요약을 제공하고, Claude·ChatGPT 플러그인과 MCP까지 지원하는 국산 AI 녹음기 ‘서앤오’ 사용 후기와 영상 소개입니다.\n\n\n\n          YouTube에서 전체 리뷰 영상 보기  \n\n기존에 AI 녹음기를 쓰면서 가장 크게 체감되던 진입장벽은 기기값 외에 매달 나가는 ‘AI 구독료’였습니다. 녹음 파일 저장까진 무료여도, 실제 필요한 화자 구분 전사나 요약 기능을 쓰려면 월 구독이 필수인 구조가 일반적이었기 때문입니다.\n이번에 국내 기업인 서앤오에서 출시한 AI 캡슐 녹음기를 몇 주간 써보게 되었는데, 개발자/헤비유저 입장에서 눈에 띄는 차별점들이 있어 간단히 정리해 봅니다.\n\n눈여겨볼 핵심 포인트1. AI 기능에 별도 구독료가 없다보통 이런 기기들은 외부 상용 LLM API(OpenAI 등)를 호출하는 구조라 월 과금이 불가피합니다. 그런데 서앤오는 자체 수급 GPU로 국내에 추론 API 서버를 직접 구축했다고 합니다.덕분에 캡슐 기기값 외에는 전사, 화자 구분, 요약, 마인드맵 분석, 전사 내용 기반 질의응답까지 추가 과금 없이 무료로 사용할 수 있습니다.\n2. ChatGPT·Claude 플러그인은 물론 MCP(Model Context Protocol) 지원전용 앱에만 갇혀 있으면 결국 복사-붙여넣기의 반복이 됩니다. 서앤오는 ChatGPT와 Claude 플러그인을 기본 제공하고, 더 나아가 Claude Code나 에이전트 도구에서 쓸 수 있는 MCP 커넥터를 제공합니다.회의나 인터뷰 녹음본을 AI 코딩 에이전트의 컨텍스트로 바로 연결할 수 있다는 점은 개발자 관점에서 꽤 매력적인 포인트였습니다. (Zapier, Notion, Slack 연동도 지원합니다.)\n3. 국내 서버 &amp; 데이터 보안계정당 5GB의 클라우드 공간이 제공되며, 스토리지뿐만 아니라 자체 LLM 서버까지 모두 국내에 서버를 구축해 데이터 해외 반출 우려가 없습니다. 사내 회의록 보안에 민감한 분들에게는 유의미한 부분입니다.\n4. K-기업의 광기 어린 피드백 반영 속도초기 사용 시 앱 동선이나 동기화 방식 등에서 몇 가지 아쉬운 점이 있었습니다. 영상 초안을 정리해 주말 일요일 밤 10시쯤 전달드렸는데, 30분 만에 회신을 주시더니 다음 날 오전에 바로 앱 수정 배포를 완료해 주셨습니다. 제품을 진심으로 빠르게 개선하고 있다는 인상을 강하게 받았습니다.\n\n상세 리뷰 및 실제 구동 화면화자 분리 정확도, 실제 전사 화면, 데스크탑 앱 연동 모습, 그리고 포고핀 충전 방식이나 전송 속도 등 솔직한 아쉬운 점들은 유튜브 영상에 꼼꼼히 담아두었습니다. \n궁금하신 분들은 아래 유튜브 영상에서 바로 확인해 보실 수 있습니다.\n  \n\n          YouTube에서 전체 리뷰 영상 보기 (뚜gear #7)  \n\n\n  📌 서앤오 AI 녹음기 제품 상세 정보  제품의 자세한 스펙 및 구매 정보는 아래 링크에서 확인하실 수 있습니다.      👉 서앤오 AI 캡슐 녹음기 보러가기 (네이버 쇼핑)       본 포스팅의 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 소정의 수수료를 제공받습니다.   서앤오로부터 제품만 무상 제공 받아 솔직하게 사용해보고 작성한 후기입니다.\n\n\n이 글은 Gemini 3.8 Flash와 함께 작성되었습니다.\n      더 많은 최신 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.        판뚜 블로그(panddu.github.io) 방문하기 →  \n","dateCreated":"2026-10-28T20:00:08+09:00","dateModified":"2026-11-22T15:44:56+09:00","datePublished":"2026-10-28T20:00:08+09:00","description":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →  \n\n별도 구독료 없이 자체 GPU 서버로 AI 전사·요약을 제공하고, Claude·ChatGPT 플러그인과 MCP까지 지원하는 국산 AI 녹음기 ‘서앤오’ 사용 후기와 영상 소개입니다.","headline":"구독료 없는 AI 녹음기? 서앤오 AI 캡슐","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/","keywords":"review"}</script>
+    <meta name="description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →    별도 구독료 없이 자체 GPU 서버로 AI 전사·요약을 제공하고, Claude·ChatGPT 플러그인과 MCP까지 지원하는 국산 AI 녹음기 ‘서앤오’ 사용 후기와 영상 소개입니다.">
+<meta name="keywords" content="review">
+<meta property="og:type" content="blog">
+<meta property="og:title" content="구독료 없는 AI 녹음기? 서앤오 AI 캡슐">
+<meta property="og:url" content="https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/index.html">
+<meta property="og:site_name" content="밍피디의 개발노트">
+<meta property="og:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →    별도 구독료 없이 자체 GPU 서버로 AI 전사·요약을 제공하고, Claude·ChatGPT 플러그인과 MCP까지 지원하는 국산 AI 녹음기 ‘서앤오’ 사용 후기와 영상 소개입니다.">
+<meta property="og:locale" content="ko">
+<meta property="og:image" content="https://panddu.github.io/assets/img/posts/2026-10-28/thumbnail.png">
+<meta property="og:updated_time" content="2026-11-22T06:44:56.857Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="구독료 없는 AI 녹음기? 서앤오 AI 캡슐">
+<meta name="twitter:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →    별도 구독료 없이 자체 GPU 서버로 AI 전사·요약을 제공하고, Claude·ChatGPT 플러그인과 MCP까지 지원하는 국산 AI 녹음기 ‘서앤오’ 사용 후기와 영상 소개입니다.">
+<meta name="twitter:image" content="https://panddu.github.io/assets/img/posts/2026-10-28/thumbnail.png">
+    
+    
+        
+    
+    
+        <meta property="og:image" content="https://mingpd.github.io/assets/images/profile.png">
+    
+    
+    
+    
+
+    <!-- adsense -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({
+                                                      google_ad_client: "ca-pub-4098225824538946",
+                                                      enable_page_level_ads: true
+                                                    });
+    </script>
+
+    <!-- adfit -->
+    <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
+
+    
+    
+      <link rel="canonical" href="https://panddu.github.io/posts/2026/10/seonoh-ai-recorder/">
+    
+    <!--STYLES-->
+    <link rel="stylesheet" href="/assets/css/all.css">
+    <link rel="stylesheet" href="/assets/css/jquery.fancybox.css">
+    <link rel="stylesheet" href="/assets/css/thumbs.css">
+    <link rel="stylesheet" href="/assets/css/tranquilpeak.css">
+    <!--STYLES END-->
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-120538979-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-120538979-3');
+    </script>
+
+
+    
+
+    <!-- naver 검색 -->
+    <meta name="naver-site-verification" content="df07f5767cd7467e7500cc0dd730c4f6d87fde99">
+</head>
+
+    <body>
+        <div id="blog">
+            <!-- Define author's picture -->
+
+
+    
+        
+            
+        
+    
+
+<header id="header" data-behavior="2">
+    <i id="btn-open-sidebar" class="fa fa-lg fa-bars"></i>
+    <div class="header-title">
+        <a class="header-title-link" href="/ ">밍피디의 개발노트</a>
+    </div>
+    
+        
+            <a class="header-right-picture " href="#about">
+        
+        
+            <img class="header-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+        </a>
+    
+</header>
+
+            <!-- Define author's picture -->
+
+
+
+        
+    
+
+<nav id="sidebar" data-behavior="2">
+    <div class="sidebar-container">
+        
+            <div class="sidebar-profile">
+                <a href="/#about">
+                    <img class="sidebar-profile-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+                </a>
+                <h4 class="sidebar-profile-name">밍피디</h4>
+                
+                    <h5 class="sidebar-profile-bio"><p>잔망스러운 개발자</p>
+</h5>
+                
+            </div>
+        
+        
+            <ul class="sidebar-buttons">
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="/ " title="홈">
+                    
+                        <i class="sidebar-button-icon fa fa-home" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">홈</span>
+                    </a>
+            </li>
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="https://panddu.github.io/" target="_blank" rel="noopener" title="판뚜 블로그 바로가기">
+                    
+                        <i class="sidebar-button-icon fa fa-external-link-alt" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">판뚜 블로그 바로가기</span>
+                    </a>
+            </li>
+            
+        </ul>
+        
+            <ul class="sidebar-buttons">
+            
+        </ul>
+        
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 대형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="2729007176"></ins>
+                         <script>
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                </td>
+            </tr>
+        </table>
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad-small">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 소형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:180px;height:150px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="9168779678"></ins>
+                    <script>
+                      (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</nav>
+
+            
+            <div id="main" data-behavior="2" class="
+                        hasCoverMetaIn
+                        ">
+                
+<article class="post">
+    
+    
+        <div class="post-header main-content-wrap text-left">
+    
+        <h1 class="post-title">
+            구독료 없는 AI 녹음기? 서앤오 AI 캡슐
+        </h1>
+    
+    
+        <div class="post-meta">
+    <time datetime="2026-10-28T20:00:08+09:00">
+	
+		    10월 28, 2026
+    	
+    </time>
+    
+        <span>in </span>
+        
+    <a class="category-link" href="/categories/review/">review</a>
+
+
+    
+</div>
+
+    
+</div>
+
+    
+    <div class="post-content markdown">
+        <div class="main-content-wrap">
+            <!-- 깃헙 포스트 -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+            <div style="margin: 15px 0 20px; padding: 14px 18px; border: 1px solid #349ef3; border-radius: 8px; background: #f0f7ff;"><br>  <p style="margin: 0; font-size: 14px; color: #2c3e50; line-height: 1.5;"><br>    이 글의 원본은 <strong>판교뚜벅쵸 블로그(panddu.github.io)</strong>에 게시되어 있습니다.<br>    <a href="https://panddu.github.io/posts/2026/10/seonoh-ai-recorder/" target="_self" style="margin-left: 8px; color: #349ef3; font-weight: 700; text-decoration: underline;">원문 보러 가기 →</a><br>  </p><br></div>
+
+<p style="font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 15px;">별도 구독료 없이 자체 GPU 서버로 AI 전사·요약을 제공하고, Claude·ChatGPT 플러그인과 MCP까지 지원하는 국산 AI 녹음기 ‘서앤오’ 사용 후기와 영상 소개입니다.</p>
+
+<a id="more"></a>
+<p><img src="https://panddu.github.io/assets/img/posts/2026-10-28/thumbnail.png" alt="서앤오 AI 캡슐 녹음기"></p>
+<p style="margin: 22px 0 30px;"><br>  <a href="https://youtu.be/Jw9dT0ln0wo" target="_blank" rel="external nofollow noopener noreferrer" style="font-weight: 600; display: inline-flex; align-items: center; gap: 8px; color: #e62117; text-decoration: none;"><br>    <svg viewbox="0 0 24 24" width="20" height="20" fill="currentColor" style="flex-shrink: 0;"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><br>    <span style="border-bottom: 1px solid rgba(230, 33, 23, 0.35);">YouTube에서 전체 리뷰 영상 보기</span><br>  </a><br></p>
+
+<p>기존에 AI 녹음기를 쓰면서 가장 크게 체감되던 진입장벽은 <strong>기기값 외에 매달 나가는 ‘AI 구독료’</strong>였습니다. 녹음 파일 저장까진 무료여도, 실제 필요한 화자 구분 전사나 요약 기능을 쓰려면 월 구독이 필수인 구조가 일반적이었기 때문입니다.</p>
+<p>이번에 국내 기업인 <strong>서앤오</strong>에서 출시한 AI 캡슐 녹음기를 몇 주간 써보게 되었는데, 개발자/헤비유저 입장에서 눈에 띄는 차별점들이 있어 간단히 정리해 봅니다.</p>
+<hr>
+<h3 id="눈여겨볼-핵심-포인트"><a href="#눈여겨볼-핵심-포인트" class="headerlink" title="눈여겨볼 핵심 포인트"></a>눈여겨볼 핵심 포인트</h3><h4 id="1-AI-기능에-별도-구독료가-없다"><a href="#1-AI-기능에-별도-구독료가-없다" class="headerlink" title="1. AI 기능에 별도 구독료가 없다"></a>1. AI 기능에 별도 구독료가 없다</h4><p>보통 이런 기기들은 외부 상용 LLM API(OpenAI 등)를 호출하는 구조라 월 과금이 불가피합니다. 그런데 서앤오는 <strong>자체 수급 GPU로 국내에 추론 API 서버를 직접 구축</strong>했다고 합니다.<br>덕분에 캡슐 기기값 외에는 전사, 화자 구분, 요약, 마인드맵 분석, 전사 내용 기반 질의응답까지 <strong>추가 과금 없이 무료</strong>로 사용할 수 있습니다.</p>
+<h4 id="2-ChatGPT·Claude-플러그인은-물론-MCP-Model-Context-Protocol-지원"><a href="#2-ChatGPT·Claude-플러그인은-물론-MCP-Model-Context-Protocol-지원" class="headerlink" title="2. ChatGPT·Claude 플러그인은 물론 MCP(Model Context Protocol) 지원"></a>2. ChatGPT·Claude 플러그인은 물론 MCP(Model Context Protocol) 지원</h4><p>전용 앱에만 갇혀 있으면 결국 복사-붙여넣기의 반복이 됩니다. 서앤오는 ChatGPT와 Claude 플러그인을 기본 제공하고, 더 나아가 <strong>Claude Code나 에이전트 도구에서 쓸 수 있는 MCP 커넥터</strong>를 제공합니다.<br>회의나 인터뷰 녹음본을 AI 코딩 에이전트의 컨텍스트로 바로 연결할 수 있다는 점은 개발자 관점에서 꽤 매력적인 포인트였습니다. (Zapier, Notion, Slack 연동도 지원합니다.)</p>
+<h4 id="3-국내-서버-amp-데이터-보안"><a href="#3-국내-서버-amp-데이터-보안" class="headerlink" title="3. 국내 서버 &amp; 데이터 보안"></a>3. 국내 서버 &amp; 데이터 보안</h4><p>계정당 5GB의 클라우드 공간이 제공되며, 스토리지뿐만 아니라 자체 LLM 서버까지 모두 <strong>국내에 서버를 구축</strong>해 데이터 해외 반출 우려가 없습니다. 사내 회의록 보안에 민감한 분들에게는 유의미한 부분입니다.</p>
+<h4 id="4-K-기업의-광기-어린-피드백-반영-속도"><a href="#4-K-기업의-광기-어린-피드백-반영-속도" class="headerlink" title="4. K-기업의 광기 어린 피드백 반영 속도"></a>4. K-기업의 광기 어린 피드백 반영 속도</h4><p>초기 사용 시 앱 동선이나 동기화 방식 등에서 몇 가지 아쉬운 점이 있었습니다. 영상 초안을 정리해 주말 일요일 밤 10시쯤 전달드렸는데, 30분 만에 회신을 주시더니 <strong>다음 날 오전에 바로 앱 수정 배포</strong>를 완료해 주셨습니다. 제품을 진심으로 빠르게 개선하고 있다는 인상을 강하게 받았습니다.</p>
+<hr>
+<h3 id="상세-리뷰-및-실제-구동-화면"><a href="#상세-리뷰-및-실제-구동-화면" class="headerlink" title="상세 리뷰 및 실제 구동 화면"></a>상세 리뷰 및 실제 구동 화면</h3><p>화자 분리 정확도, 실제 전사 화면, 데스크탑 앱 연동 모습, 그리고 포고핀 충전 방식이나 전송 속도 등 솔직한 아쉬운 점들은 <strong>유튜브 영상</strong>에 꼼꼼히 담아두었습니다. </p>
+<p>궁금하신 분들은 아래 유튜브 영상에서 바로 확인해 보실 수 있습니다.</p>
+<div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 24px 0 16px; border-radius: 8px;"><br>  <iframe src="https://www.youtube.com/embed/Jw9dT0ln0wo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe><br></div>
+
+<p style="margin: 0 0 28px;"><br>  <a href="https://youtu.be/Jw9dT0ln0wo" target="_blank" rel="external nofollow noopener noreferrer" style="font-weight: 600; display: inline-flex; align-items: center; gap: 8px; color: #e62117; text-decoration: none;"><br>    <svg viewbox="0 0 24 24" width="20" height="20" fill="currentColor" style="flex-shrink: 0;"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><br>    <span style="border-bottom: 1px solid rgba(230, 33, 23, 0.35);">YouTube에서 전체 리뷰 영상 보기 (뚜gear #7)</span><br>  </a><br></p>
+
+<hr>
+<div style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px 24px; margin: 36px 0;"><br>  <p style="margin-top: 0; font-weight: 700; font-size: 1.05em; color: #212529;">📌 서앤오 AI 녹음기 제품 상세 정보</p><br>  <p style="margin-bottom: 12px; color: #495057;">제품의 자세한 스펙 및 구매 정보는 아래 링크에서 확인하실 수 있습니다.</p><br>  <p style="margin-bottom: 16px;"><br>    👉 <a href="https://naver.me/IGsPKDzB" target="_blank" rel="external nofollow noopener noreferrer" style="font-weight: 600; color: #03c75a;"><strong>서앤오 AI 캡슐 녹음기 보러가기 (네이버 쇼핑)</strong></a><br>  </p><br>  <hr style="border: none; border-top: 1px dashed #dee2e6; margin: 16px 0;"><br>  <p style="font-size: 0.85em; color: #868e96; margin-bottom: 4px; line-height: 1.5;"><em> 본 포스팅의 링크는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 소정의 수수료를 제공받습니다.</em></p><br>  <p style="font-size: 0.85em; color: #868e96; margin-bottom: 0; line-height: 1.5;"> 서앤오로부터 제품만 무상 제공 받아 솔직하게 사용해보고 작성한 후기입니다.</p><br></div>
+
+<hr>
+<p><em>이 글은 Gemini 3.8 Flash와 함께 작성되었습니다.</em></p>
+<div style="margin: 40px 0 20px; padding: 20px 24px; border: 1px solid #eaecef; border-radius: 8px; background: #fafbfc; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #5d686f;"><br>    더 많은 최신 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/10/seonoh-ai-recorder/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그(panddu.github.io) 방문하기 →<br>  </a><br></div>
+
+            
+
+        </div>
+    </div>
+    <div id="post-footer" class="post-footer main-content-wrap">
+        <!-- 깃헙 포스트 -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">태그</span><br>
+                
+    <a class="tag tag--primary tag--small t-link" href="/tags/review/">review</a>
+
+            </div>
+        
+
+
+
+
+        <!--밍피디가 커스터마이징 해본 관련 글 영역-->
+        
+        
+        <!-- 끝 -->
+
+        
+            <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/11/01/can-developers-skip-coding/" data-tooltip="&#34;개발 지식은 높은데 코딩을 아예 못 한다?&#34; 뽑는다 vs 안 뽑는다" aria-label="이전: &#34;개발 지식은 높은데 코딩을 아예 못 한다?&#34; 뽑는다 vs 안 뽑는다">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/10/02/ai-and-ide-necessity/" data-tooltip="AI 코딩 시대와 IDE의 필요성에 대한 생각" aria-label="다음: AI 코딩 시대와 IDE의 필요성에 대한 생각">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+        
+
+        <!-- 깃헙 관련글 밑 -->
+        <!--<ins class="adsbygoogle"-->
+             <!--style="display:block"-->
+             <!--data-ad-client="ca-pub-4098225824538946"-->
+             <!--data-ad-slot="4860470205"-->
+             <!--data-ad-format="auto"-->
+             <!--data-full-width-responsive="true"></ins>-->
+        <!--<script>-->
+          <!--(adsbygoogle = window.adsbygoogle || []).push({});-->
+        <!--</script>-->
+        <!--<br>-->
+
+        
+            
+                <div id="disqus_thread">
+    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+            
+        
+    </div>
+</article>
+
+
+
+                <footer id="footer" class="main-content-wrap">
+    <span class="copyrights">
+        Copyrights &copy; 2026 밍피디. All Rights Reserved.
+    </span>
+</footer>
+
+            </div>
+            
+                <div id="bottom-bar" class="post-bottom-bar" data-behavior="2">
+                    <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/11/01/can-developers-skip-coding/" data-tooltip="&#34;개발 지식은 높은데 코딩을 아예 못 한다?&#34; 뽑는다 vs 안 뽑는다" aria-label="이전: &#34;개발 지식은 높은데 코딩을 아예 못 한다?&#34; 뽑는다 vs 안 뽑는다">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/10/02/ai-and-ide-necessity/" data-tooltip="AI 코딩 시대와 IDE의 필요성에 대한 생각" aria-label="다음: AI 코딩 시대와 IDE의 필요성에 대한 생각">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+                </div>
+                
+    <div id="share-options-bar" class="share-options-bar" data-behavior="2">
+        <i id="btn-close-shareoptions" class="fa fa-times"></i>
+        <ul class="share-options">
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-facebook" aria-hidden="true"></i><span>Share on Facebook</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-twitter" aria-hidden="true"></i><span>Share on Twitter</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-google-plus" aria-hidden="true"></i><span>Share on Google+</span>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+
+
+            
+        </div>
+        
+
+
+    
+        
+    
+
+<div id="about">
+    <div id="about-card">
+        <div id="about-btn-close">
+            <i class="fa fa-times"></i>
+        </div>
+        
+            <img id="about-card-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+            <h4 id="about-card-name">밍피디</h4>
+        
+            <div id="about-card-bio"><p>잔망스러운 개발자</p>
+</div>
+        
+        
+            <div id="about-card-job">
+                <i class="fa fa-briefcase"></i>
+                <br>
+                <p>개발자</p>
+
+            </div>
+        
+        
+            <div id="about-card-location">
+                <i class="fa fa-map-marker-alt"></i>
+                <br>
+                판교, 대한민국
+            </div>
+        
+    </div>
+</div>
+
+        
+        
+<div id="cover" style="background-image:url('/assets/images/bg.jpg');"></div>
+        <!--SCRIPTS-->
+<script src="/assets/js/jquery.js"></script>
+<script src="/assets/js/jquery.fancybox.js"></script>
+<script src="/assets/js/thumbs.js"></script>
+<script src="/assets/js/tranquilpeak.js"></script>
+<!--SCRIPTS END-->
+
+    
+        <script>
+             var disqus_config = function () {
+                 this.page.url = 'https://mingpd.github.io/2026/10/28/seonoh-ai-recorder/';
+                 
+                    this.page.identifier = '2026/10/28/seonoh-ai-recorder/';
+                 
+             };
+            (function() {
+                var d = document, s = d.createElement('script');
+                var disqus_shortname = 'mingpidi';
+                s.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+
+                s.setAttribute('data-timestamp', +new Date());
+                (d.head || d.body).appendChild(s);
+            })();
+        </script>
+    
+
+
+
+    </body>
+</html>
