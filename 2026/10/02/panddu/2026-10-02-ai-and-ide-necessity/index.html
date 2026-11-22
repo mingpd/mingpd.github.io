@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="밍피디의 개발노트">
+    <title>AI 코딩 시대와 IDE의 필요성에 대한 생각 - 밍피디의 개발노트</title>
+    <meta name="author" content="밍피디">
+    
+        <meta name="keywords" content="개발,developer,">
+    
+    
+        <link rel="icon" href="https://mingpd.github.io/assets/images/favicon.png">
+    
+    
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
+    
+    <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →  \n\n뚜쪽상담소에 접수된 AI 코딩 시대의 개발 방식과 IDE 필요성에 대한 질문과 답변입니다.\n                                          184            개발자 오리너구리            개발자/커리어                                INTP            ·            2026.09.28                                    오늘 올리신 영상(9/28 JetBrain 지원 영상)을 보고 뚜벅쵸님께 궁금한 게 생겨 여쭤보게 되었습니다.다름이 아니라 이제 점점 IDE는 구 시대의 유물로 되어가고 있는데 저는 오히려 AGI를 이용해서 개발을 하다보니 오히려 코드 리뷰를 전보다 오랜 시간을 하게 되고 그로 인해 더욱 더 IDE가 필요로 하더라고요.그래서 뚜벅쵸님의 솔직한 심정? 생각을 들어보고 싶었습니다. 물론 오늘 올리신 영상으로도 답변이 가능할 수도 있지만 해당 영상은 아무래도 지원받고 만드신 영상이다보니 뚜벅쵸님의 생각이 100% 들어갔다고는 생각이 안 들어서요!!                          📝 답변          2026.10.02                      오리너구리님 또 오셨네요. 반갑습니다 😄 일단 제 주위를 보면 오리너구리님과 비슷한 생각 하시는 분들이 많습니다. 당장 저랑 뚜부인도 동의하는 바고요. 물론 IDE 자체를 삭제해버린 분들까지 보긴 했습니다만.. 이게 어떤 개발을 하냐에 따라 좀 케바케인 거 같아요.뚜부인과 저는 담당 도메인이 아예 다르지만 그 두 도메인이 굉장히 히스토리가 깊고 정책적으로 복잡하거든요. 그러다 보니 좀 규모가 있고 어려운 작업, 그 플젝의 본질을 뒤흔들 만한 개선은 리뷰를 진짜 더 깊게 봅니다. 아무리 AI라도 구조적 히스토리를 다 알고 있는 우리가 짠 건 아니니까요. 전체 맥락을 파악하고 사이드 이펙트를 검증하려면 결국 심볼 추적이나 디버깅 같은 IDE의 정교한 기능들을 총동원해야 해서, 이럴 땐 오히려 IDE가 없으면 리뷰하기가 막상 더 힘들어질 때도 있더라고요.물론 그 외의 상황, 자잘한 운영건이나 신규 설계 작업의 경우는 AI를 믿고 갈 때가 많습니다. 케바케인 거 같습니다.                              \n\n      더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.        판뚜 블로그(panddu.github.io) 방문하기 →  \n","dateCreated":"2026-10-02T21:55:00+09:00","dateModified":"2026-11-22T14:36:04+09:00","datePublished":"2026-10-02T21:55:00+09:00","description":"","headline":"AI 코딩 시대와 IDE의 필요성에 대한 생각","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/","keywords":"판뚜, comms"}</script>
+    <meta name="description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    뚜쪽상담소에 접수된 AI 코딩 시대의 개발 방식과 IDE 필요성에 대한 질문과 답변입니다.                                           184            개발자 오리너구리">
+<meta name="keywords" content="판뚜,comms">
+<meta property="og:type" content="blog">
+<meta property="og:title" content="AI 코딩 시대와 IDE의 필요성에 대한 생각">
+<meta property="og:url" content="https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/index.html">
+<meta property="og:site_name" content="밍피디의 개발노트">
+<meta property="og:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    뚜쪽상담소에 접수된 AI 코딩 시대의 개발 방식과 IDE 필요성에 대한 질문과 답변입니다.                                           184            개발자 오리너구리">
+<meta property="og:locale" content="ko">
+<meta property="og:updated_time" content="2026-11-22T05:36:04.556Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 코딩 시대와 IDE의 필요성에 대한 생각">
+<meta name="twitter:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    뚜쪽상담소에 접수된 AI 코딩 시대의 개발 방식과 IDE 필요성에 대한 질문과 답변입니다.                                           184            개발자 오리너구리">
+    
+    
+        
+    
+    
+        <meta property="og:image" content="https://mingpd.github.io/assets/images/profile.png">
+    
+    
+    
+    
+
+    <!-- adsense -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({
+                                                      google_ad_client: "ca-pub-4098225824538946",
+                                                      enable_page_level_ads: true
+                                                    });
+    </script>
+
+    <!-- adfit -->
+    <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
+
+    
+    
+      <link rel="canonical" href="https://panddu.github.io/posts/2026/10/ai-and-ide-necessity/">
+    
+    <!--STYLES-->
+    <link rel="stylesheet" href="/assets/css/all.css">
+    <link rel="stylesheet" href="/assets/css/jquery.fancybox.css">
+    <link rel="stylesheet" href="/assets/css/thumbs.css">
+    <link rel="stylesheet" href="/assets/css/tranquilpeak.css">
+    <!--STYLES END-->
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-120538979-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-120538979-3');
+    </script>
+
+
+    
+
+    <!-- naver 검색 -->
+    <meta name="naver-site-verification" content="df07f5767cd7467e7500cc0dd730c4f6d87fde99">
+</head>
+
+    <body>
+        <div id="blog">
+            <!-- Define author's picture -->
+
+
+    
+        
+            
+        
+    
+
+<header id="header" data-behavior="2">
+    <i id="btn-open-sidebar" class="fa fa-lg fa-bars"></i>
+    <div class="header-title">
+        <a class="header-title-link" href="/ ">밍피디의 개발노트</a>
+    </div>
+    
+        
+            <a class="header-right-picture " href="#about">
+        
+        
+            <img class="header-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+        </a>
+    
+</header>
+
+            <!-- Define author's picture -->
+
+
+
+        
+    
+
+<nav id="sidebar" data-behavior="2">
+    <div class="sidebar-container">
+        
+            <div class="sidebar-profile">
+                <a href="/#about">
+                    <img class="sidebar-profile-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+                </a>
+                <h4 class="sidebar-profile-name">밍피디</h4>
+                
+                    <h5 class="sidebar-profile-bio"><p>잔망스러운 개발자</p>
+</h5>
+                
+            </div>
+        
+        
+            <ul class="sidebar-buttons">
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="/ " title="홈">
+                    
+                        <i class="sidebar-button-icon fa fa-home" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">홈</span>
+                    </a>
+            </li>
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="https://panddu.github.io/" target="_blank" rel="noopener" title="판뚜 블로그 바로가기">
+                    
+                        <i class="sidebar-button-icon fa fa-external-link-alt" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">판뚜 블로그 바로가기</span>
+                    </a>
+            </li>
+            
+        </ul>
+        
+            <ul class="sidebar-buttons">
+            
+        </ul>
+        
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 대형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="2729007176"></ins>
+                         <script>
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                </td>
+            </tr>
+        </table>
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad-small">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 소형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:180px;height:150px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="9168779678"></ins>
+                    <script>
+                      (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</nav>
+
+            
+            <div id="main" data-behavior="2" class="
+                        hasCoverMetaIn
+                        ">
+                
+<article class="post">
+    
+    
+        <div class="post-header main-content-wrap text-left">
+    
+        <h1 class="post-title">
+            AI 코딩 시대와 IDE의 필요성에 대한 생각
+        </h1>
+    
+    
+        <div class="post-meta">
+    <time datetime="2026-10-02T21:55:00+09:00">
+	
+		    10월 02, 2026
+    	
+    </time>
+    
+        <span>in </span>
+        
+    <a class="category-link" href="/categories/판뚜/">판뚜</a>, <a class="category-link" href="/categories/판뚜/comms/">comms</a>
+
+
+    
+</div>
+
+    
+</div>
+
+    
+    <div class="post-content markdown">
+        <div class="main-content-wrap">
+            <!-- 깃헙 포스트 -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+            <div style="margin: 20px 0 30px; padding: 20px 24px; border: 1px solid #349ef3; border-radius: 8px; background: #f0f7ff; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #2c3e50; font-weight: 600;"><br>    이 글의 원본은 <strong>판교뚜벅쵸 블로그(panddu.github.io)</strong>에 게시되어 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/10/ai-and-ide-necessity/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그에서 원문 읽기 →<br>  </a><br></div>
+
+<p>뚜쪽상담소에 접수된 AI 코딩 시대의 개발 방식과 IDE 필요성에 대한 질문과 답변입니다.</p>
+<div class="qna-report"><br>  <section class="qna-card"><br>    <ul class="qna-card__qs"><br>      <li class="qna-q" id="qna-orinuruguri" data-cat="dev"><br>        <div class="qna-q__head"><br>          <div class="qna-q__head-main"><br>            <span class="qna-q__num">184</span><br>            <span class="qna-q__nick">개발자 오리너구리</span><br>            <span class="qna-q__cat qna-q__cat--dev">개발자/커리어</span><br>          </div><br>          <div class="qna-q__head-meta"><br>            <span class="qna-q__mbti">INTP</span><br>            <span class="qna-q__sep">·</span><br>            <span class="qna-q__date">2026.09.28</span><br>          </div><br>        </div><br>        <div class="qna-q__text"><br>          오늘 올리신 영상(<a href="https://youtu.be/UItGOxVeKC4" target="_blank" rel="external nofollow noopener noreferrer">9/28 JetBrain 지원 영상</a>)을 보고 뚜벅쵸님께 궁금한 게 생겨 여쭤보게 되었습니다.<br><br>다름이 아니라 이제 점점 IDE는 구 시대의 유물로 되어가고 있는데 저는 오히려 AGI를 이용해서 개발을 하다보니 오히려 코드 리뷰를 전보다 오랜 시간을 하게 되고 그로 인해 더욱 더 IDE가 필요로 하더라고요.<br><br>그래서 뚜벅쵸님의 솔직한 심정? 생각을 들어보고 싶었습니다. 물론 오늘 올리신 영상으로도 답변이 가능할 수도 있지만 해당 영상은 아무래도 지원받고 만드신 영상이다보니 뚜벅쵸님의 생각이 100% 들어갔다고는 생각이 안 들어서요!!<br>        </div><br>        <div class="qna-q__answer"><br>          <span class="qna-q__alabel">📝 답변</span><br>          <span class="qna-q__date">2026.10.02</span><br>          <div class="qna-q__atext"><br>            오리너구리님 또 오셨네요. 반갑습니다 😄 일단 제 주위를 보면 오리너구리님과 비슷한 생각 하시는 분들이 많습니다. 당장 저랑 뚜부인도 동의하는 바고요. 물론 IDE 자체를 삭제해버린 분들까지 보긴 했습니다만.. 이게 어떤 개발을 하냐에 따라 좀 케바케인 거 같아요.<br><br>뚜부인과 저는 담당 도메인이 아예 다르지만 그 두 도메인이 굉장히 히스토리가 깊고 정책적으로 복잡하거든요. 그러다 보니 좀 규모가 있고 어려운 작업, 그 플젝의 본질을 뒤흔들 만한 개선은 리뷰를 진짜 더 깊게 봅니다. 아무리 AI라도 구조적 히스토리를 다 알고 있는 우리가 짠 건 아니니까요. 전체 맥락을 파악하고 사이드 이펙트를 검증하려면 결국 심볼 추적이나 디버깅 같은 IDE의 정교한 기능들을 총동원해야 해서, 이럴 땐 오히려 IDE가 없으면 리뷰하기가 막상 더 힘들어질 때도 있더라고요.<br><br>물론 그 외의 상황, 자잘한 운영건이나 신규 설계 작업의 경우는 AI를 믿고 갈 때가 많습니다. 케바케인 거 같습니다.<br>          </div><br>        </div><br>      </li><br>    </ul><br>  </section><br></div>
+
+<div style="margin: 40px 0 20px; padding: 20px 24px; border: 1px solid #eaecef; border-radius: 8px; background: #fafbfc; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #5d686f;"><br>    더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/10/ai-and-ide-necessity/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그(panddu.github.io) 방문하기 →<br>  </a><br></div>
+
+            
+
+        </div>
+    </div>
+    <div id="post-footer" class="post-footer main-content-wrap">
+        <!-- 깃헙 포스트 -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">태그</span><br>
+                
+    <a class="tag tag--primary tag--small t-link" href="/tags/comms/">comms</a> <a class="tag tag--primary tag--small t-link" href="/tags/판뚜/">판뚜</a>
+
+            </div>
+        
+
+
+
+
+        <!--밍피디가 커스터마이징 해본 관련 글 영역-->
+        
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">관련 글</span><br>
+                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/09/panddu/2026-08-09-weaning-and-daycare/" title="완모 아기 단유 팁과 돌 이후 어린이집 등원 고민" rel="bookmark">완모 아기 단유 팁과 돌 이후 어린이집 등원 고민</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" title="백엔드 개발자와 인프라 직무 전향 고민" rel="bookmark">백엔드 개발자와 인프라 직무 전향 고민</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/11/18/panddu/2026-11-18-developer-macbook-and-job-prep/" title="개발자는 왜 맥북을 쓸까? 윈도우 쓰는 취준생의 장비 고민" rel="bookmark">개발자는 왜 맥북을 쓸까? 윈도우 쓰는 취준생의 장비 고민</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/05/31/panddu/2026-05-31-ddugi-first-birthday/" title="뚜기쿤 첫돌 기념 Q&A 🎉" rel="bookmark">뚜기쿤 첫돌 기념 Q&A 🎉</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/02/panddu/2026-08-02-panddu-ai-workflow/" title="Kotlin으로 LLM 연동부터 Whisper 자막 자동화, QnA 분류까지 나의 AI 활용 예시" rel="bookmark">Kotlin으로 LLM 연동부터 Whisper 자막 자동화, QnA 분류까지 나의 AI 활용 예시</a></h3></div></li></ul>
+            </div>
+        
+        <!-- 끝 -->
+
+        
+            <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/10/28/panddu/2026-10-28-seonoh-ai-recorder/" data-tooltip="구독료 없는 AI 녹음기? 서앤오 AI 캡슐" aria-label="이전: 구독료 없는 AI 녹음기? 서앤오 AI 캡슐">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/09/28/panddu/2026-09-28-ai-coding-language-and-developer-future/" data-tooltip="&#34;어차피 AI가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷&#34; 댓글을 보고" aria-label="다음: &#34;어차피 AI가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷&#34; 댓글을 보고">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+        
+
+        <!-- 깃헙 관련글 밑 -->
+        <!--<ins class="adsbygoogle"-->
+             <!--style="display:block"-->
+             <!--data-ad-client="ca-pub-4098225824538946"-->
+             <!--data-ad-slot="4860470205"-->
+             <!--data-ad-format="auto"-->
+             <!--data-full-width-responsive="true"></ins>-->
+        <!--<script>-->
+          <!--(adsbygoogle = window.adsbygoogle || []).push({});-->
+        <!--</script>-->
+        <!--<br>-->
+
+        
+            
+                <div id="disqus_thread">
+    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+            
+        
+    </div>
+</article>
+
+
+
+                <footer id="footer" class="main-content-wrap">
+    <span class="copyrights">
+        Copyrights &copy; 2026 밍피디. All Rights Reserved.
+    </span>
+</footer>
+
+            </div>
+            
+                <div id="bottom-bar" class="post-bottom-bar" data-behavior="2">
+                    <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/10/28/panddu/2026-10-28-seonoh-ai-recorder/" data-tooltip="구독료 없는 AI 녹음기? 서앤오 AI 캡슐" aria-label="이전: 구독료 없는 AI 녹음기? 서앤오 AI 캡슐">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/09/28/panddu/2026-09-28-ai-coding-language-and-developer-future/" data-tooltip="&#34;어차피 AI가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷&#34; 댓글을 보고" aria-label="다음: &#34;어차피 AI가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷&#34; 댓글을 보고">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+                </div>
+                
+    <div id="share-options-bar" class="share-options-bar" data-behavior="2">
+        <i id="btn-close-shareoptions" class="fa fa-times"></i>
+        <ul class="share-options">
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-facebook" aria-hidden="true"></i><span>Share on Facebook</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-twitter" aria-hidden="true"></i><span>Share on Twitter</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-google-plus" aria-hidden="true"></i><span>Share on Google+</span>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+
+
+            
+        </div>
+        
+
+
+    
+        
+    
+
+<div id="about">
+    <div id="about-card">
+        <div id="about-btn-close">
+            <i class="fa fa-times"></i>
+        </div>
+        
+            <img id="about-card-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+            <h4 id="about-card-name">밍피디</h4>
+        
+            <div id="about-card-bio"><p>잔망스러운 개발자</p>
+</div>
+        
+        
+            <div id="about-card-job">
+                <i class="fa fa-briefcase"></i>
+                <br>
+                <p>개발자</p>
+
+            </div>
+        
+        
+            <div id="about-card-location">
+                <i class="fa fa-map-marker-alt"></i>
+                <br>
+                판교, 대한민국
+            </div>
+        
+    </div>
+</div>
+
+        
+        
+<div id="cover" style="background-image:url('/assets/images/bg.jpg');"></div>
+        <!--SCRIPTS-->
+<script src="/assets/js/jquery.js"></script>
+<script src="/assets/js/jquery.fancybox.js"></script>
+<script src="/assets/js/thumbs.js"></script>
+<script src="/assets/js/tranquilpeak.js"></script>
+<!--SCRIPTS END-->
+
+    
+        <script>
+             var disqus_config = function () {
+                 this.page.url = 'https://mingpd.github.io/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/';
+                 
+                    this.page.identifier = '2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/';
+                 
+             };
+            (function() {
+                var d = document, s = d.createElement('script');
+                var disqus_shortname = 'mingpidi';
+                s.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+
+                s.setAttribute('data-timestamp', +new Date());
+                (d.head || d.body).appendChild(s);
+            })();
+        </script>
+    
+
+
+
+    </body>
+</html>

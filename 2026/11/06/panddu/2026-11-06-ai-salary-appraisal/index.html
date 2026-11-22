@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="밍피디의 개발노트">
+    <title>AI가 내 커밋 1,100개와 에이전트 기록을 털어 연봉을 감정했다 - 밍피디의 개발노트</title>
+    <meta name="author" content="밍피디">
+    
+        <meta name="keywords" content="개발,developer,">
+    
+    
+        <link rel="icon" href="https://mingpd.github.io/assets/images/favicon.png">
+    
+    
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
+    
+    <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →  \n\n회사에 흥미로운 스킬 하나가 돌았습니다. 이름하여 ‘연봉감정사’.\n로컬의 Claude Code, Codex 세션 기록과 git 커밋 로그, 셸 히스토리를 샅샅이 뒤져서 점수를 매기고 가상의 오퍼레터(Offer Letter)를 발행해 주는 스킬이었습니다. \n호기심 반, 긴장 반으로 한번 돌려봤습니다.\n\n1. 실측된 사용 패턴: “터미널을 열면 일단 에이전트부터 켠다”스크립트가 로컬 데이터를 긁어모아 뽑아낸 제 사용 패턴은 꽤나 적나라했습니다.\n\n세션 수: Claude Code 319회 + Codex 39회 (총 358회)\n몰입도: 세션의 76%(244회)가 10월 한 달에 집중됨 (서서히 축적된 곡선이라기보단 특정 시점에 극단적으로 몰입한 형태)\n명령 비율: Bash : Read = 8.1 : 1 (파일을 읽어달라고 얌전히 시키기보다 셸로 직접 까고 파고드는 타입)\n커밋과 출하: 180일간 25개 레포에서 1,109건(하루 평균 6.2건)\nAI 공동 작성 비율: 57.5% (에이전트에게 코딩을 시키고 끝내는 게 아니라, 사람 손과 에이전트가 섞여서 출하 경로에 직접 올라간 상태)\n코드 라인: +807K / −373K (삭제가 추가의 46%)\n하네스: 직접 제작한 스킬 41개(팀 공용 29개, 개인용 12개), 훅 13종, MCP 8개\n셸 히스토리 1위: 터미널 1,046줄 중 claude 실행 150회\n\n사실 10월 한 달 동안 세션이 이렇게 폭발했던 데는 명확한 이유가 있었습니다. 10월에 유독 실무 업무가 쏟아졌던 데다, 시스템 전반의 병목을 뚫어야 하는 대규모 성능 개선 작업들이 집중되어 있었기 때문입니다. \n로그를 찍고 프로파일링하며 병목 지점을 찾고, 비효율적인 쿼리와 로직을 뜯어고치는 과정에서 에이전트를 실전 무기로 완전히 쥐고 흔들었던 것이죠. Bash : Read 비율이 8:1로 치솟고, 삭제 라인 비율이 46%에 달했던 것도 결국 성능 개선과 레거시 정리를 위해 코드를 치열하게 쳐내며 튜닝했던 흔적이었던 셈입니다.\n결과를 요약하면, “터미널을 열면 일단 에이전트부터 띄워놓고, 혼자 쓰는 게 아니라 남들이 쓸 도구(스킬/하네스)를 만들며, 짠 코드를 끊임없이 지우고 고쳐가며 매일 코드를 내보내고 있는 사람”으로 찍혔습니다.\n\n2. 감정 결과: Senior AI DevEx Engineer감정사가 매긴 총점은 18점 만점에 12점 (Senior 밴드 상단)이었습니다.\n\n제안된 직무: Senior AI Developer-Experience Engineer (팀 에이전트 하네스 &amp; 운영 자동화)\n가상 오퍼 (한국 테크 대기업 기준):\n기본급: 1.25억\n1년차 총보상(TC): 1.5억 ~ 1.6억\n\n\n미국 베이에어리어(L5 기준): Base $235K / 총보상 $420K ~ $450K\n\n단순히 코드를 짜는 1인 작업자가 아니라, 팀이 AI를 쓸 수 있도록 하네스와 스킬 레포를 깔아주고 운영하는 플랫폼 엔지니어 성격이 강하다는 이유로 직무와 보상이 저렇게 책정되었습니다.\n숫자만 보면 기분 좋을 법도 하지만, 리포트 뒷부분의 ‘숨겨진 구멍들’을 보면서 바로 현실로 돌아왔습니다.\n\n3. 감정사가 보지 못한 것들: 1.8억 토큰과 ‘품질’의 부재감정사 리포트 자체에도 뼈 때리는 면책 조항들이 달려 있었습니다.\n① 이 사람의 진짜 유지 비용은 얼마인가?Claude Code 기록만 737MB, 텍스트로 치면 대략 1.8억 토큰 분량입니다. 게다가 호출의 97%가 가장 비싼 모델(Opus 계열)이었습니다.에이전트가 매 턴마다 수만 토큰의 컨텍스트를 다시 먹는 구조를 감안하면, 회사가 나를 고용해서 얻는 생산성 대비 “이 사람이 쓰는 추론 비용(API 청구서)”이 만만치 않다는 뜻입니다. 연봉 협상 테이블이라면 당연히 이 비용 청구서가 감점 요인으로 올라올 겁니다.\n② 사용 흔적은 ‘임팩트’를 증명하지 못한다감정사가 본 것은 로컬의 처리량, 도구 사용 취향, 출하 커밋 수뿐입니다.\n\n내가 만든 41개의 스킬을 팀원들이 실제로 매주 유용하게 쓰고 있는지?\n에이전트와 함께 쏟아낸 1,100개의 커밋이 장애를 유발하진 않았는지?\n그 코드가 비즈니스에 진짜 돈을 벌어다 줬는지?\n\n이건 로컬 로그만으로는 절대 알 수 없는 영역입니다.\n③ ‘꾸준한 습관’인가, ‘실무 파도 대응’인가?감정사는 10월 한 달에 세션이 집중된 것을 두고 “지속적인 습관인지 일시적 몰입인지 알 수 없다”며 지속성 점수를 깎았습니다. 겉으로 드러난 통계치만 보는 스크립트의 눈에는 그렇게 보이는 게 당연합니다.\n하지만 현업 개발자의 시선에서는 조금 달랐습니다. 평온할 때의 루틴보다, 업무량이 폭증하고 성능 개선이라는 무거운 과제가 닥쳤을 때 에이전트를 실전 무기로 쥐어짜며 돌파구를 뚫어낸 기록에 가까웠기 때문입니다. 기술이 진짜 쓸모를 증명하는 순간은 평화로운 날의 장난감이 아니라, 이런 파도가 칠 때라는 걸 체감한 한 달이기도 했습니다.\n\n4. 도구를 만드는 게 진짜 생존 비법일까?이 감정 결과를 보면서 가장 깊게 생각하게 된 질문은 이것이었습니다.\n\n“도구를 만들 줄 아는 게 진짜 AI 시대의 생존 비법인가? 도메인 지식 없이 껍데기뿐인 스킬을 찍어내는 건 이제 누구나 에이전트에 시키면 10분 만에 하는 것 아닌가?”\n\n맞는 말입니다. 스킬 파일 몇 개 만들 줄 안다는 건 더 이상 기술적 해자가 아닙니다. “PR 요약해줘”, “이 파일 읽고 포맷팅해줘” 같은 범용 래퍼 스킬은 누구나 만들 수 있고, 조만간 툴 자체의 기본 기능으로 흡수되어 사라집니다.\n진짜 값이 붙는 건 ‘스킬의 껍데기’가 아니라 ‘스킬 안에 무엇이 들어 있는가’입니다.\n\n특정 결제 수수료의 복잡한 예외 규칙\n장애가 났을 때 실패 큐를 어떤 순서로 다시 인입해야 데이터 정합성이 깨지지 않는지\n외부 연동 기관의 괴상한 에러 코드에 대응할 때 어느 매퍼를 참조해야 하는지\n\n이런 건 에이전트가 인터넷을 아무리 뒤져도 절대 혼자 만들어낼 수 없습니다. 오직 그 조직에서 굴러보고 피 흘려본 사람의 머릿속에만 있는 도메인 판단이기 때문입니다.\n결국 AI 시대의 경쟁력은 단순히 “스킬을 만들 줄 안다”가 아니라, “내 머릿속에 갇혀 있던 도메인 지식과 업무 판단을, 에이전트가 실수 없이 실행할 수 있는 하네스(규칙·도구·맥락) 형태로 외재화할 수 있는가”에 달려 있다는 생각이 들었습니다. 도구는 증폭기일 뿐이고, 핵심은 여전히 도메인 지식입니다.\n\n마치며감정 결과에 찍힌 1.5억이라는 숫자는 어디까지나 가상의 앵커일 뿐입니다. 10월의 폭발적인 몰입은 업무량과 대규모 성능 개선이라는 실무 파도가 맞물린 특수한 구간이었고, 이런 생산성과 도구 활용이 앞으로도 꾸준한 기본값으로 자리 잡을지는 계속 지켜봐야겠죠.\n다만 한 가지 분명해진 건 있습니다.코딩 에이전트가 쏟아져 나오는 시대에, “에이전트가 짜준 코드를 구경하는 관객”으로 남을 것인가, 아니면 “에이전트가 우리 도메인 위에서 제대로 춤출 수 있게 바닥을 깔아주는 사람”이 될 것인가.\n적어도 지난 한 달간 제가 터미널과 씨름했던 358번의 세션은, 후자가 되기 위한 발버둥이었던 것 같습니다.\n\n이 글은 Gemini 3.8 Flash와 함께 작성되었습니다.\n      더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.        판뚜 블로그(panddu.github.io) 방문하기 →  \n","dateCreated":"2026-11-06T21:00:00+09:00","dateModified":"2026-11-22T14:36:04+09:00","datePublished":"2026-11-06T21:00:00+09:00","description":"","headline":"AI가 내 커밋 1,100개와 에이전트 기록을 털어 연봉을 감정했다","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/","keywords":"판뚜, essay"}</script>
+    <meta name="description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    회사에 흥미로운 스킬 하나가 돌았습니다. 이름하여 ‘연봉감정사’. 로컬의 Claude Code, Codex 세션 기록과 git 커밋 로그, 셸 히스토리를 샅샅이 뒤져서 점수를 매기고 가상의 오퍼레터(Offer L">
+<meta name="keywords" content="판뚜,essay">
+<meta property="og:type" content="blog">
+<meta property="og:title" content="AI가 내 커밋 1,100개와 에이전트 기록을 털어 연봉을 감정했다">
+<meta property="og:url" content="https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/index.html">
+<meta property="og:site_name" content="밍피디의 개발노트">
+<meta property="og:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    회사에 흥미로운 스킬 하나가 돌았습니다. 이름하여 ‘연봉감정사’. 로컬의 Claude Code, Codex 세션 기록과 git 커밋 로그, 셸 히스토리를 샅샅이 뒤져서 점수를 매기고 가상의 오퍼레터(Offer L">
+<meta property="og:locale" content="ko">
+<meta property="og:updated_time" content="2026-11-22T05:36:04.557Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI가 내 커밋 1,100개와 에이전트 기록을 털어 연봉을 감정했다">
+<meta name="twitter:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    회사에 흥미로운 스킬 하나가 돌았습니다. 이름하여 ‘연봉감정사’. 로컬의 Claude Code, Codex 세션 기록과 git 커밋 로그, 셸 히스토리를 샅샅이 뒤져서 점수를 매기고 가상의 오퍼레터(Offer L">
+    
+    
+        
+    
+    
+        <meta property="og:image" content="https://mingpd.github.io/assets/images/profile.png">
+    
+    
+    
+    
+
+    <!-- adsense -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({
+                                                      google_ad_client: "ca-pub-4098225824538946",
+                                                      enable_page_level_ads: true
+                                                    });
+    </script>
+
+    <!-- adfit -->
+    <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
+
+    
+    
+      <link rel="canonical" href="https://panddu.github.io/posts/2026/11/ai-salary-appraisal/">
+    
+    <!--STYLES-->
+    <link rel="stylesheet" href="/assets/css/all.css">
+    <link rel="stylesheet" href="/assets/css/jquery.fancybox.css">
+    <link rel="stylesheet" href="/assets/css/thumbs.css">
+    <link rel="stylesheet" href="/assets/css/tranquilpeak.css">
+    <!--STYLES END-->
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-120538979-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-120538979-3');
+    </script>
+
+
+    
+
+    <!-- naver 검색 -->
+    <meta name="naver-site-verification" content="df07f5767cd7467e7500cc0dd730c4f6d87fde99">
+</head>
+
+    <body>
+        <div id="blog">
+            <!-- Define author's picture -->
+
+
+    
+        
+            
+        
+    
+
+<header id="header" data-behavior="2">
+    <i id="btn-open-sidebar" class="fa fa-lg fa-bars"></i>
+    <div class="header-title">
+        <a class="header-title-link" href="/ ">밍피디의 개발노트</a>
+    </div>
+    
+        
+            <a class="header-right-picture " href="#about">
+        
+        
+            <img class="header-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+        </a>
+    
+</header>
+
+            <!-- Define author's picture -->
+
+
+
+        
+    
+
+<nav id="sidebar" data-behavior="2">
+    <div class="sidebar-container">
+        
+            <div class="sidebar-profile">
+                <a href="/#about">
+                    <img class="sidebar-profile-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+                </a>
+                <h4 class="sidebar-profile-name">밍피디</h4>
+                
+                    <h5 class="sidebar-profile-bio"><p>잔망스러운 개발자</p>
+</h5>
+                
+            </div>
+        
+        
+            <ul class="sidebar-buttons">
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="/ " title="홈">
+                    
+                        <i class="sidebar-button-icon fa fa-home" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">홈</span>
+                    </a>
+            </li>
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="https://panddu.github.io/" target="_blank" rel="noopener" title="판뚜 블로그 바로가기">
+                    
+                        <i class="sidebar-button-icon fa fa-external-link-alt" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">판뚜 블로그 바로가기</span>
+                    </a>
+            </li>
+            
+        </ul>
+        
+            <ul class="sidebar-buttons">
+            
+        </ul>
+        
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 대형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="2729007176"></ins>
+                         <script>
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                </td>
+            </tr>
+        </table>
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad-small">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 소형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:180px;height:150px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="9168779678"></ins>
+                    <script>
+                      (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</nav>
+
+            
+            <div id="main" data-behavior="2" class="
+                        hasCoverMetaIn
+                        ">
+                
+<article class="post">
+    
+    
+        <div class="post-header main-content-wrap text-left">
+    
+        <h1 class="post-title">
+            AI가 내 커밋 1,100개와 에이전트 기록을 털어 연봉을 감정했다
+        </h1>
+    
+    
+        <div class="post-meta">
+    <time datetime="2026-11-06T21:00:00+09:00">
+	
+		    11월 06, 2026
+    	
+    </time>
+    
+        <span>in </span>
+        
+    <a class="category-link" href="/categories/판뚜/">판뚜</a>, <a class="category-link" href="/categories/판뚜/essay/">essay</a>
+
+
+    
+</div>
+
+    
+</div>
+
+    
+    <div class="post-content markdown">
+        <div class="main-content-wrap">
+            <!-- 깃헙 포스트 -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+            <div style="margin: 20px 0 30px; padding: 20px 24px; border: 1px solid #349ef3; border-radius: 8px; background: #f0f7ff; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #2c3e50; font-weight: 600;"><br>    이 글의 원본은 <strong>판교뚜벅쵸 블로그(panddu.github.io)</strong>에 게시되어 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/11/ai-salary-appraisal/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그에서 원문 읽기 →<br>  </a><br></div>
+
+<p>회사에 흥미로운 스킬 하나가 돌았습니다. 이름하여 <strong>‘연봉감정사’</strong>.</p>
+<p>로컬의 Claude Code, Codex 세션 기록과 git 커밋 로그, 셸 히스토리를 샅샅이 뒤져서 점수를 매기고 가상의 오퍼레터(Offer Letter)를 발행해 주는 스킬이었습니다. </p>
+<p>호기심 반, 긴장 반으로 한번 돌려봤습니다.</p>
+<hr>
+<h3 id="1-실측된-사용-패턴-“터미널을-열면-일단-에이전트부터-켠다”"><a href="#1-실측된-사용-패턴-“터미널을-열면-일단-에이전트부터-켠다”" class="headerlink" title="1. 실측된 사용 패턴: “터미널을 열면 일단 에이전트부터 켠다”"></a>1. 실측된 사용 패턴: “터미널을 열면 일단 에이전트부터 켠다”</h3><p>스크립트가 로컬 데이터를 긁어모아 뽑아낸 제 사용 패턴은 꽤나 적나라했습니다.</p>
+<ul>
+<li><strong>세션 수</strong>: Claude Code 319회 + Codex 39회 (총 358회)</li>
+<li><strong>몰입도</strong>: 세션의 76%(244회)가 10월 한 달에 집중됨 (서서히 축적된 곡선이라기보단 특정 시점에 극단적으로 몰입한 형태)</li>
+<li><strong>명령 비율</strong>: <code>Bash : Read = 8.1 : 1</code> (파일을 읽어달라고 얌전히 시키기보다 셸로 직접 까고 파고드는 타입)</li>
+<li><strong>커밋과 출하</strong>: 180일간 25개 레포에서 <strong>1,109건(하루 평균 6.2건)</strong></li>
+<li><strong>AI 공동 작성 비율</strong>: <strong>57.5%</strong> (에이전트에게 코딩을 시키고 끝내는 게 아니라, 사람 손과 에이전트가 섞여서 출하 경로에 직접 올라간 상태)</li>
+<li><strong>코드 라인</strong>: +807K / −373K (<strong>삭제가 추가의 46%</strong>)</li>
+<li><strong>하네스</strong>: 직접 제작한 스킬 41개(팀 공용 29개, 개인용 12개), 훅 13종, MCP 8개</li>
+<li><strong>셸 히스토리 1위</strong>: 터미널 1,046줄 중 <code>claude</code> 실행 150회</li>
+</ul>
+<p>사실 10월 한 달 동안 세션이 이렇게 폭발했던 데는 명확한 이유가 있었습니다. 10월에 유독 실무 업무가 쏟아졌던 데다, 시스템 전반의 병목을 뚫어야 하는 <strong>대규모 성능 개선 작업</strong>들이 집중되어 있었기 때문입니다. </p>
+<p>로그를 찍고 프로파일링하며 병목 지점을 찾고, 비효율적인 쿼리와 로직을 뜯어고치는 과정에서 에이전트를 실전 무기로 완전히 쥐고 흔들었던 것이죠. <code>Bash : Read</code> 비율이 8:1로 치솟고, 삭제 라인 비율이 46%에 달했던 것도 결국 성능 개선과 레거시 정리를 위해 코드를 치열하게 쳐내며 튜닝했던 흔적이었던 셈입니다.</p>
+<p>결과를 요약하면, <strong>“터미널을 열면 일단 에이전트부터 띄워놓고, 혼자 쓰는 게 아니라 남들이 쓸 도구(스킬/하네스)를 만들며, 짠 코드를 끊임없이 지우고 고쳐가며 매일 코드를 내보내고 있는 사람”</strong>으로 찍혔습니다.</p>
+<hr>
+<h3 id="2-감정-결과-Senior-AI-DevEx-Engineer"><a href="#2-감정-결과-Senior-AI-DevEx-Engineer" class="headerlink" title="2. 감정 결과: Senior AI DevEx Engineer"></a>2. 감정 결과: Senior AI DevEx Engineer</h3><p>감정사가 매긴 총점은 <strong>18점 만점에 12점 (Senior 밴드 상단)</strong>이었습니다.</p>
+<ul>
+<li><strong>제안된 직무</strong>: <code>Senior AI Developer-Experience Engineer (팀 에이전트 하네스 &amp; 운영 자동화)</code></li>
+<li><strong>가상 오퍼 (한국 테크 대기업 기준)</strong>:<ul>
+<li>기본급: 1.25억</li>
+<li>1년차 총보상(TC): 1.5억 ~ 1.6억</li>
+</ul>
+</li>
+<li><strong>미국 베이에어리어(L5 기준)</strong>: Base $235K / 총보상 $420K ~ $450K</li>
+</ul>
+<p>단순히 코드를 짜는 1인 작업자가 아니라, <strong>팀이 AI를 쓸 수 있도록 하네스와 스킬 레포를 깔아주고 운영하는 플랫폼 엔지니어</strong> 성격이 강하다는 이유로 직무와 보상이 저렇게 책정되었습니다.</p>
+<p>숫자만 보면 기분 좋을 법도 하지만, 리포트 뒷부분의 ‘숨겨진 구멍들’을 보면서 바로 현실로 돌아왔습니다.</p>
+<hr>
+<h3 id="3-감정사가-보지-못한-것들-1-8억-토큰과-‘품질’의-부재"><a href="#3-감정사가-보지-못한-것들-1-8억-토큰과-‘품질’의-부재" class="headerlink" title="3. 감정사가 보지 못한 것들: 1.8억 토큰과 ‘품질’의 부재"></a>3. 감정사가 보지 못한 것들: 1.8억 토큰과 ‘품질’의 부재</h3><p>감정사 리포트 자체에도 뼈 때리는 면책 조항들이 달려 있었습니다.</p>
+<h4 id="①-이-사람의-진짜-유지-비용은-얼마인가"><a href="#①-이-사람의-진짜-유지-비용은-얼마인가" class="headerlink" title="① 이 사람의 진짜 유지 비용은 얼마인가?"></a>① 이 사람의 진짜 유지 비용은 얼마인가?</h4><p>Claude Code 기록만 737MB, 텍스트로 치면 대략 <strong>1.8억 토큰</strong> 분량입니다. 게다가 호출의 97%가 가장 비싼 모델(Opus 계열)이었습니다.<br>에이전트가 매 턴마다 수만 토큰의 컨텍스트를 다시 먹는 구조를 감안하면, 회사가 나를 고용해서 얻는 생산성 대비 <strong>“이 사람이 쓰는 추론 비용(API 청구서)”</strong>이 만만치 않다는 뜻입니다. 연봉 협상 테이블이라면 당연히 이 비용 청구서가 감점 요인으로 올라올 겁니다.</p>
+<h4 id="②-사용-흔적은-‘임팩트’를-증명하지-못한다"><a href="#②-사용-흔적은-‘임팩트’를-증명하지-못한다" class="headerlink" title="② 사용 흔적은 ‘임팩트’를 증명하지 못한다"></a>② 사용 흔적은 ‘임팩트’를 증명하지 못한다</h4><p>감정사가 본 것은 로컬의 <strong>처리량, 도구 사용 취향, 출하 커밋 수</strong>뿐입니다.</p>
+<ul>
+<li>내가 만든 41개의 스킬을 팀원들이 실제로 매주 유용하게 쓰고 있는지?</li>
+<li>에이전트와 함께 쏟아낸 1,100개의 커밋이 장애를 유발하진 않았는지?</li>
+<li>그 코드가 비즈니스에 진짜 돈을 벌어다 줬는지?</li>
+</ul>
+<p>이건 로컬 로그만으로는 절대 알 수 없는 영역입니다.</p>
+<h4 id="③-‘꾸준한-습관’인가-‘실무-파도-대응’인가"><a href="#③-‘꾸준한-습관’인가-‘실무-파도-대응’인가" class="headerlink" title="③ ‘꾸준한 습관’인가, ‘실무 파도 대응’인가?"></a>③ ‘꾸준한 습관’인가, ‘실무 파도 대응’인가?</h4><p>감정사는 10월 한 달에 세션이 집중된 것을 두고 “지속적인 습관인지 일시적 몰입인지 알 수 없다”며 지속성 점수를 깎았습니다. 겉으로 드러난 통계치만 보는 스크립트의 눈에는 그렇게 보이는 게 당연합니다.</p>
+<p>하지만 현업 개발자의 시선에서는 조금 달랐습니다. 평온할 때의 루틴보다, <strong>업무량이 폭증하고 성능 개선이라는 무거운 과제가 닥쳤을 때 에이전트를 실전 무기로 쥐어짜며 돌파구를 뚫어낸 기록</strong>에 가까웠기 때문입니다. 기술이 진짜 쓸모를 증명하는 순간은 평화로운 날의 장난감이 아니라, 이런 파도가 칠 때라는 걸 체감한 한 달이기도 했습니다.</p>
+<hr>
+<h3 id="4-도구를-만드는-게-진짜-생존-비법일까"><a href="#4-도구를-만드는-게-진짜-생존-비법일까" class="headerlink" title="4. 도구를 만드는 게 진짜 생존 비법일까?"></a>4. 도구를 만드는 게 진짜 생존 비법일까?</h3><p>이 감정 결과를 보면서 가장 깊게 생각하게 된 질문은 이것이었습니다.</p>
+<blockquote>
+<p><strong>“도구를 만들 줄 아는 게 진짜 AI 시대의 생존 비법인가? 도메인 지식 없이 껍데기뿐인 스킬을 찍어내는 건 이제 누구나 에이전트에 시키면 10분 만에 하는 것 아닌가?”</strong></p>
+</blockquote>
+<p>맞는 말입니다. 스킬 파일 몇 개 만들 줄 안다는 건 더 이상 기술적 해자가 아닙니다. “PR 요약해줘”, “이 파일 읽고 포맷팅해줘” 같은 범용 래퍼 스킬은 누구나 만들 수 있고, 조만간 툴 자체의 기본 기능으로 흡수되어 사라집니다.</p>
+<p>진짜 값이 붙는 건 <strong>‘스킬의 껍데기’가 아니라 ‘스킬 안에 무엇이 들어 있는가’</strong>입니다.</p>
+<ul>
+<li>특정 결제 수수료의 복잡한 예외 규칙</li>
+<li>장애가 났을 때 실패 큐를 어떤 순서로 다시 인입해야 데이터 정합성이 깨지지 않는지</li>
+<li>외부 연동 기관의 괴상한 에러 코드에 대응할 때 어느 매퍼를 참조해야 하는지</li>
+</ul>
+<p>이런 건 에이전트가 인터넷을 아무리 뒤져도 절대 혼자 만들어낼 수 없습니다. 오직 그 조직에서 굴러보고 피 흘려본 사람의 머릿속에만 있는 <strong>도메인 판단</strong>이기 때문입니다.</p>
+<p>결국 AI 시대의 경쟁력은 단순히 “스킬을 만들 줄 안다”가 아니라, <strong>“내 머릿속에 갇혀 있던 도메인 지식과 업무 판단을, 에이전트가 실수 없이 실행할 수 있는 하네스(규칙·도구·맥락) 형태로 외재화할 수 있는가”</strong>에 달려 있다는 생각이 들었습니다. 도구는 증폭기일 뿐이고, 핵심은 여전히 도메인 지식입니다.</p>
+<hr>
+<h3 id="마치며"><a href="#마치며" class="headerlink" title="마치며"></a>마치며</h3><p>감정 결과에 찍힌 1.5억이라는 숫자는 어디까지나 가상의 앵커일 뿐입니다. 10월의 폭발적인 몰입은 업무량과 대규모 성능 개선이라는 실무 파도가 맞물린 특수한 구간이었고, 이런 생산성과 도구 활용이 앞으로도 꾸준한 기본값으로 자리 잡을지는 계속 지켜봐야겠죠.</p>
+<p>다만 한 가지 분명해진 건 있습니다.<br>코딩 에이전트가 쏟아져 나오는 시대에, “에이전트가 짜준 코드를 구경하는 관객”으로 남을 것인가, 아니면 “에이전트가 우리 도메인 위에서 제대로 춤출 수 있게 바닥을 깔아주는 사람”이 될 것인가.</p>
+<p>적어도 지난 한 달간 제가 터미널과 씨름했던 358번의 세션은, 후자가 되기 위한 발버둥이었던 것 같습니다.</p>
+<hr>
+<p>이 글은 Gemini 3.8 Flash와 함께 작성되었습니다.</p>
+<div style="margin: 40px 0 20px; padding: 20px 24px; border: 1px solid #eaecef; border-radius: 8px; background: #fafbfc; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #5d686f;"><br>    더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/11/ai-salary-appraisal/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그(panddu.github.io) 방문하기 →<br>  </a><br></div>
+
+            
+
+        </div>
+    </div>
+    <div id="post-footer" class="post-footer main-content-wrap">
+        <!-- 깃헙 포스트 -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">태그</span><br>
+                
+    <a class="tag tag--primary tag--small t-link" href="/tags/essay/">essay</a> <a class="tag tag--primary tag--small t-link" href="/tags/판뚜/">판뚜</a>
+
+            </div>
+        
+
+
+
+
+        <!--밍피디가 커스터마이징 해본 관련 글 영역-->
+        
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">관련 글</span><br>
+                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/03/panddu/2026-08-03-ai-and-basic-skills/" title="AI는 너무 빠른데 기본기는 조급하고.. 무엇을 더 해야 할까요?" rel="bookmark">AI는 너무 빠른데 기본기는 조급하고.. 무엇을 더 해야 할까요?</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/08/panddu/2026-08-08-ai-coding-sentiment/" title="AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?" rel="bookmark">AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/09/27/panddu/2026-09-27-baby-meal-planner-kotlin/" title="복직 앞두고 Kotlin한테 육아 도우미 시킨 개발자 엄마의 사연 (feat. JetBrains)" rel="bookmark">복직 앞두고 Kotlin한테 육아 도우미 시킨 개발자 엄마의 사연 (feat. JetBrains)</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/11/01/panddu/2026-11-01-can-developers-skip-coding/" title 개발 지식은 높은데 코딩을 아예 못 한다?" 뽑는다 vs 안 뽑는다" rel="bookmark">"개발 지식은 높은데 코딩을 아예 못 한다?" 뽑는다 vs 안 뽑는다</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/09/28/panddu/2026-09-28-ai-coding-language-and-developer-future/" title 어차피 ai가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷" 댓글을 보고" rel="bookmark">"어차피 AI가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷" 댓글을 보고</a></h3></div></li></ul>
+            </div>
+        
+        <!-- 끝 -->
+
+        
+            <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/11/15/panddu/2026-11-15-why-developers-dont-use-ide/" data-tooltip="“진짜 IDE 안 써요?” 댓글 보고 판교 개발팀 스크린타임 까봤습니다" aria-label="이전: “진짜 IDE 안 써요?” 댓글 보고 판교 개발팀 스크린타임 까봤습니다">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/11/05/panddu/2026-11-05-coding-debate-comments-stats/" data-tooltip="&#34;코딩 몰라도 된다 vs 기본기 필수&#34; 댓글 91개 까봤습니다 (2:1의 비밀)" aria-label="다음: &#34;코딩 몰라도 된다 vs 기본기 필수&#34; 댓글 91개 까봤습니다 (2:1의 비밀)">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+        
+
+        <!-- 깃헙 관련글 밑 -->
+        <!--<ins class="adsbygoogle"-->
+             <!--style="display:block"-->
+             <!--data-ad-client="ca-pub-4098225824538946"-->
+             <!--data-ad-slot="4860470205"-->
+             <!--data-ad-format="auto"-->
+             <!--data-full-width-responsive="true"></ins>-->
+        <!--<script>-->
+          <!--(adsbygoogle = window.adsbygoogle || []).push({});-->
+        <!--</script>-->
+        <!--<br>-->
+
+        
+            
+                <div id="disqus_thread">
+    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+            
+        
+    </div>
+</article>
+
+
+
+                <footer id="footer" class="main-content-wrap">
+    <span class="copyrights">
+        Copyrights &copy; 2026 밍피디. All Rights Reserved.
+    </span>
+</footer>
+
+            </div>
+            
+                <div id="bottom-bar" class="post-bottom-bar" data-behavior="2">
+                    <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/11/15/panddu/2026-11-15-why-developers-dont-use-ide/" data-tooltip="“진짜 IDE 안 써요?” 댓글 보고 판교 개발팀 스크린타임 까봤습니다" aria-label="이전: “진짜 IDE 안 써요?” 댓글 보고 판교 개발팀 스크린타임 까봤습니다">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/11/05/panddu/2026-11-05-coding-debate-comments-stats/" data-tooltip="&#34;코딩 몰라도 된다 vs 기본기 필수&#34; 댓글 91개 까봤습니다 (2:1의 비밀)" aria-label="다음: &#34;코딩 몰라도 된다 vs 기본기 필수&#34; 댓글 91개 까봤습니다 (2:1의 비밀)">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+                </div>
+                
+    <div id="share-options-bar" class="share-options-bar" data-behavior="2">
+        <i id="btn-close-shareoptions" class="fa fa-times"></i>
+        <ul class="share-options">
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-facebook" aria-hidden="true"></i><span>Share on Facebook</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-twitter" aria-hidden="true"></i><span>Share on Twitter</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-google-plus" aria-hidden="true"></i><span>Share on Google+</span>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+
+
+            
+        </div>
+        
+
+
+    
+        
+    
+
+<div id="about">
+    <div id="about-card">
+        <div id="about-btn-close">
+            <i class="fa fa-times"></i>
+        </div>
+        
+            <img id="about-card-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+            <h4 id="about-card-name">밍피디</h4>
+        
+            <div id="about-card-bio"><p>잔망스러운 개발자</p>
+</div>
+        
+        
+            <div id="about-card-job">
+                <i class="fa fa-briefcase"></i>
+                <br>
+                <p>개발자</p>
+
+            </div>
+        
+        
+            <div id="about-card-location">
+                <i class="fa fa-map-marker-alt"></i>
+                <br>
+                판교, 대한민국
+            </div>
+        
+    </div>
+</div>
+
+        
+        
+<div id="cover" style="background-image:url('/assets/images/bg.jpg');"></div>
+        <!--SCRIPTS-->
+<script src="/assets/js/jquery.js"></script>
+<script src="/assets/js/jquery.fancybox.js"></script>
+<script src="/assets/js/thumbs.js"></script>
+<script src="/assets/js/tranquilpeak.js"></script>
+<!--SCRIPTS END-->
+
+    
+        <script>
+             var disqus_config = function () {
+                 this.page.url = 'https://mingpd.github.io/2026/11/06/panddu/2026-11-06-ai-salary-appraisal/';
+                 
+                    this.page.identifier = '2026/11/06/panddu/2026-11-06-ai-salary-appraisal/';
+                 
+             };
+            (function() {
+                var d = document, s = d.createElement('script');
+                var disqus_shortname = 'mingpidi';
+                s.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+
+                s.setAttribute('data-timestamp', +new Date());
+                (d.head || d.body).appendChild(s);
+            })();
+        </script>
+    
+
+
+
+    </body>
+</html>

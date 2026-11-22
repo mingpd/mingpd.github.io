@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="밍피디의 개발노트">
+    <title>AI 시대에 내가 굳이 깃헙 블로그를 만든 이유 - 밍피디의 개발노트</title>
+    <meta name="author" content="밍피디">
+    
+        <meta name="keywords" content="개발,developer,">
+    
+    
+        <link rel="icon" href="https://mingpd.github.io/assets/images/favicon.png">
+    
+    
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
+    
+    <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →  \n\n  목차      0. 블로그를 지어 올린 기술 &amp; AI 라인업    1. 생각을 가볍게 털어놓기에 YouTube는 너무 무겁습니다    2. 이미 방치된 블로그가 2개나 있습니다만    3. GitHub 인프라를 극한으로 쥐어짜서 백엔드 없이 구현하기    4. YouTube와 블로그의 모든 지표를 AI로 자동 분석하기    5. “여긴 제 땅이니까요” — 자유도가 다 내 맘대로  \n\n요즘은 참 편리한 시대입니다. \n클릭 몇 번에 AI가 기가 막힌 글을 써주기도 하고, 벨로그나 미디엄처럼 걍 로그인하고 타이핑만 하면 예쁘게 포스팅되는 플랫폼들이 널려 있거든요.\n근데 저는 지난 5월에 굳이, 진짜 굳이 제 개인 GitHub 블로그(panddu.github.io)를 새로 만들었습니다. \n사실 제 컴퓨터 구석에는 먼지 쌓인 블로그 공동묘지가 이미 두 개나 있습니다. \n\n옛날에 쓰다 방치한 티스토리 하나,\n그리고 또 다른 구형 GitHub 블로그 하나.\n\n원래 블로그라는 게 만들기는 쉬워도 꾸준히 관리하고 글 쓰는 게 세상에서 제일 어렵잖아요? \n그럼에도 불구하고 왜 저는 또다시 GitHub 블로그를 만들었을까요?\n\n0. 블로그를 지어 올린 기술 &amp; AI 라인업\n\n어떤 플랫폼을 빌려 쓰는 대신 직접 GitHub 블로그를 지어 올리기로 결정하면서, 제가 고민하여 고른 핵심 기술 스택과 AI 개발 비하인드입니다. 이 블로그는 백엔드 없이 돌아가며, AI의 적극적인 도움을 받아 구축 및 운영되고 있습니다.\n                                          AI 듀얼 협업: Claude Sonnet 5 &amp; Gemini 3.5 Flash        이 블로그를 개발하고 운영할 때는 두 가지의 뛰어난 AI 모델을 함께 다각도로 활용했습니다. 완전히 분리된 역할은 아니지만, 기술적인 구축은 Claude가, 실제 포스팅 글짓기와 지표 분석은 Gemini가 주요하게 맡아 효율을 극대화했습니다.                                                        블로그 개발 &amp; 구축 주도              Jekyll 설정 커스텀, GA4 API 연동 파이썬 스크립트 작성, GitHub Actions 설정 등 블로그를 빌드하고 환경을 만드는 기술적인 구축 및 코딩을 리드했습니다.          \n\n&lt;!-- Gemini --&gt;\n&lt;div style=&quot;background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px;&quot;&gt;\n  &lt;div style=&quot;display: flex; align-items: center; gap: 8px; margin-bottom: 8px;&quot;&gt;\n    &lt;a href=&quot;https://deepmind.google/technologies/gemini/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;text-decoration: none;&quot;&gt;\n      &lt;img src=&quot;https://img.shields.io/badge/Gemini%203.5%20Flash-8E75C2?style=flat-square&amp;logo=google-gemini&amp;logoColor=white&quot; alt=&quot;Gemini 3.5 Flash&quot; /&gt;\n    &lt;/a&gt;\n  &lt;/div&gt;\n  &lt;strong style=&quot;display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--ink);&quot;&gt;포스트 작성 &amp; 지표 분석&lt;/strong&gt;\n  &lt;span style=&quot;font-size: 12.5px; color: var(--muted); line-height: 1.4; display: block;&quot;&gt;\n    AI 글짓기 페르소나를 탑재하여 실제 포스팅 원고를 제 말투대로 작성하고, 매일 자정 YouTube/블로그 복잡한 API 지표를 핵심 위주로 분석·요약하는 역할을 담당하고 있습니다.\n  &lt;/span&gt;\n&lt;/div&gt;\n  \n                      SITE ENGINE                                      Jekyll      Ruby 기반 정적 사이트 제너레이터. 테마 커스텀과 SEO 최적화가 자유로워 온전한 내 집 마련의 초석이 되었습니다.      \n\n  \n                    COMMENTS                                      Giscus      GitHub Discussions를 데이터베이스 삼아 작동하는 실시간 댓글 시스템. 백엔드 서버 없이 완벽한 소통을 구현했습니다.      \n\n  \n                    STATS COUNTER                                      GoatCounter      개인정보를 침해하지 않는 초경량 웹 분석기. 실시간 접속을 집계하고 푸터 영역에 전체 방문자 수를 동적으로 노출해 줍니다.      \n\n  \n                    DETAILED ANALYTICS                                      Google Analytics 4      상세 유입 통계 및 사용자 이벤트를 추적하는 핵심 분석 도구. 수집된 GA4 원시 데이터는 AI 분석 보고서 작성의 소스가 됩니다.      \n\n  \n                    AUTOMATION                                      GitHub Actions      매일 자정 크론 배치로 GA4 API 데이터를 조회하고 인기글 JSON을 갱신해 전체 정적 사이트를 자동 재빌드합니다.      \n\n  \n                    FRONTEND LOGIC                                      Vanilla JS      인기글 목록 노출 렌더링, 48시간 이내 포스트 ‘N’ 마크(빨간점) 자동 판별/표시, 그리고 GoatCounter API 데이터를 비동기로 페치하여 방문자 수를 출력하는 동적 프론트엔드 기능을 수행합니다.      \n\n  \n                    DATA SCRIPTS                                      Python      Google Analytics (GA4) API와의 백엔드 연동을 처리하여 조회수를 조회하고, 블로그 내에서 읽을 수 있게 인기글 JSON 파일(_data/popular_posts.json)로 가공 및 갱신해 주는 자동화 배치를 수행합니다.      \n\n\n1. 생각을 가볍게 털어놓기에 YouTube는 너무 무겁습니다\n\nYouTube 영상 하나 만들려면 정말 영혼을 갈아 넣어야 합니다.\n\n기획 및 스크립트 작성\n촬영 장비 세팅 및 촬영\n지루한 컷 편집과 자막 노동…\n\n솔직히 주말이 통째로 날아갑니다. 직장 생활하면서 가볍게 제 생각이나 개발 에피소드를 그때그때 털어놓고 소통하고 싶었는데, 제작 공수가 너무 커서 부담스럽더라고요. \n결국 텍스트로 돌아와야만 했습니다. \n\n2. 이미 방치된 블로그가 2개나 있습니다만\n\n“어차피 또 안 쓰고 방치할 거 아니야?”라는 합리적인 의심이 드는 게 당연합니다. 실제로 이미 망해서 버려진 전과가 두 개나 있으니까요.\n근데 이번엔 다릅니다. 저에게는 믿는 구석이 있거든요. 바로 AI입니다.\n예전에는 블로그 글 하나 쓰려면 하얀 화면 붙잡고 한 시간 동안 머리를 쥐어짜야 했는데, 이제는 AI가 초안을 기가 막히게 잡아줍니다. 그냥 해주는 게 아니라 제 스타일대로 해줍니다. \n제가 평소에 썼던 일기장이나 YouTube [뚜데] 시리즈 대본을 싹 긁어다가 AI에게 제 말투와 관점을 제대로 학습(페르소나 구축)시켜 놨거든요. 덕분에 제가 생각나는 아이디어나 기술적인 요점 몇 줄만 툭 던지면, 찰떡같이 제 톤앤매너로 글을 뽑아줍니다. \n심지어 예전에 방치되어 있던 블로그 두 곳의 글들도 AI를 시켜서 마이그레이션을 뚝딱 끝냈습니다. 포맷 변환 같은 귀찮은 노가다를 AI가 대신해주니, 아주 쉽게 새 블로그로 글들을 다 이관하고 판뚜 블로그 하나로 일원화에 성공할 수 있었습니다. \n관리 허들이 10분의 1로 줄어든 셈이죠.\n\n3. GitHub 인프라를 극한으로 쥐어짜서 백엔드 없이 구현하기\n\n기왕 GitHub 블로그를 다시 만드는 거, 서버 한 줄 띄우지 않고 GitHub가 제공하는 인프라 생태계를 백엔드 삼아 구현해보고 싶었습니다. \n서버도 없고 데이터베이스(DB)도 없는 ‘정적 블로그(Static Blog)’라는 제약이 있었지만, GitHub의 공짜 인프라를 잘 조합하니 훌륭한 백엔드 아키텍처가 나왔습니다.\n전체적인 데이터 흐름과 자동화 파이프라인은 대략 다음과 같은 구조로 돌아갑니다.\n1234567891011121314151617181920flowchart TD    visitor[방문자]    gh_pages[GitHub&lt;br/&gt;Pages]    jekyll[Jekyll&lt;br/&gt;Engine]    giscus[&quot;&amp;nbsp;&amp;nbsp;Giscus&amp;nbsp;&amp;nbsp;&quot;]    gh_discussions[(&quot;&amp;nbsp;&amp;nbsp;GitHub&amp;nbsp;&amp;nbsp;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Discussions&amp;nbsp;&amp;nbsp;&quot;)]    ga4[Google&lt;br/&gt;Analytics 4]    gh_actions[GitHub&lt;br/&gt;Actions]    ai_agent[AI Agent]    bear[Bear&lt;br/&gt;메모 앱]    visitor --&gt;|접속| gh_pages    gh_pages &lt;--&gt;|정적 빌드| jekyll    visitor --&gt;|댓글 작성| giscus    gh_pages --&gt;|조회수 기록| ga4    giscus --&gt;|Discussions API| gh_discussions    ga4 --&gt;|Data API| gh_actions    gh_actions --&gt;|커밋 &amp; 푸시| jekyll    ai_agent &lt;--&gt;|지표 수집 &amp; 분석| gh_actions    ai_agent --&gt;|지표 리포팅| bear\n💬 댓글 시스템은 Giscus로 (GitHub Discussions 활용)댓글 데이터를 저장할 DB와 서버를 직접 구축하는 건 너무 귀찮은 일입니다. 그래서 GitHub 레포의 Discussions를 백엔드 DB 삼아 댓글을 보여주는 오픈소스 라이브러리인 Giscus를 채택했습니다. \n이걸 쓰면 제가 관리할 DB 인프라가 0이 된다는 엄청난 장점이 있지만, 반대로 ‘댓글을 달려면 방문자도 GitHub 로그인을 해야 한다’는 치명적인 진입장벽이 존재합니다. \n뭐, 어차피 제 블로그에 들어와서 댓글까지 남겨주실 분들이라면 대부분 GitHub 계정 하나쯤은 있는 개발자분들일 거라는 정신 승리와 함께 타협을 봤습니다.\n참고로 Giscus를 설정할 때 깃허브 Discussions의 카테고리를 ‘Announcements(공지사항)’ 타입으로 지정해 두는 게 나름의 운영 꿀팁입니다. 왜냐하면 Discussions의 카테고리 타입별로 권한 규격이 다르기 때문인데요. General이나 Q&amp;A 같은 카테고리는 깃허브 로그인만 하면 방문자가 레포에 직접 들어와 아무 토론 글이나 마구 써재낄 수 있어서 댓글 DB가 스팸 글로 오염될 수 있습니다. 반면 Announcements 타입은 오직 레포 관리자(혹은 권한을 위임받은 Giscus 봇)만 새 글(스레드)을 열 수 있고, 방문자는 오직 열린 글 아래에 댓글과 대댓글만 달 수 있도록 제한됩니다. 블로그 포스트별 댓글 스레드만 깔끔하게 격리해서 보호하기에는 이만한 카테고리가 없는 셈이죠.\n📈 인기글 및 뉴뱃지(빨간점) 갱신을 위한 정적 빌드 자동화DB가 없다 보니 사용자가 들어올 때마다 실시간 조회수가 긁어와 인기글을 보여주는 기능이 불가능했습니다. 그렇다고 클라이언트 단에서 구글 API를 직접 호출하는 건 보안이나 성능상 불가했고요.\n결국 저는 주기적 배치성으로 데이터를 구워버리는 우회로를 썼습니다.\n\n파이썬 표준 라이브러리만 사용해 GA4(구글 애널리틱스 4) API에서 조회수 데이터를 긁어옵니다.\n긁어온 인기글 정보를 블로그 내부의 _data/popular_posts.json에 저장하는 파이썬 스크립트를 작성합니다.\n이 스크립트를 GitHub 액션(GitHub Actions)으로 매일 한국 시간 자정(0 15 * * * UTC)에 돌리도록 크론 설정해두었습니다.\n\n액션이 돌아서 갱신된 JSON을 GitHub 레포에 푸시하면, GitHub 페이지의 호스팅 인프라가 알아서 새 데이터를 기준으로 정적 블로그를 재빌드해서 뿌려주는 구조입니다.\n여기서 재미있는 부수 효과(Side effect)가 하나 더 생깁니다. 제 블로그는 포스트를 쓴 지 48시간 이내의 글에만 ‘N’ 마크나 ‘빨간점(뉴뱃지)’을 띄우도록 빌드 타임스탬프 기반으로 설계되어 있습니다. \n일반적인 정적 블로그라면 새 글을 올리지 않고 방치할 경우, 이미 작성한 지 며칠이 지난 글도 재빌드가 돌지 않아 빨간점이 계속 켜져 있는 문제가 발생합니다. \n하지만 매일 밤 자정마다 인기글 데이터를 갱신하느라 GitHub 액션이 알아서 사이트를 재빌드해주기 때문에, 오래된 글의 빨간점이 제가 신경 쓰지 않아도 매일 알아서 갱신되어 자동으로 꺼지게 해결되었습니다.\n무료에 대역폭도 무제한인 GitHub의 호스팅(GitHub Pages), 자동화 파이프라인(GitHub Actions), 데이터베이스(GitHub Discussions) 인프라를 쏙쏙 골라 써서 완성도 높은 블로그를 구축하는 맛이 쏠쏠했습니다.\n\n4. YouTube와 블로그의 모든 지표를 AI로 자동 분석하기\n\n블로그를 운영하다 보면 조회수는 잘 나오는지, 어디서 유입되는지 분석하고 피드백을 얻는 과정이 필수적입니다. 보통은 GA4나 구글 서치 콘솔, YouTube 스튜디오 등 관리자 화면을 일일이 열어보는 귀찮은 과정을 거치죠.\n하지만 GitHub 블로그와 AI 에이전트를 연동해 두니, 이 지표 분석마저 완벽한 자동화 파이프라인으로 엮을 수 있게 되었습니다.\n🤖 AI 기반의 Content-Analysis 파이프라인저는 제 개인 AI 에이전트와 API들을 연계해 YouTube와 블로그의 모든 지표를 한 번에 긁어와 리포팅을 자동화하는 시스템을 구축했습니다. 에이전트가 뒤에서 다음과 같은 인프라와 통신합니다.\n\nYouTube API &amp; Analytics API: 최신 영상의 성과(조회수, 좋아요)뿐만 아니라, 영상별 예상 수익, 트래픽 소스 비중, YouTube 내 유입 검색어 Top 10까지 수집합니다.\nGA4 &amp; 구글 서치 콘솔 API: GA4 &amp; 구글 서치 콘솔 API를 활용해 블로그의 최근 페이지뷰, 세션, 참여율 데이터와 더불어 구글 포털을 통한 검색 클릭수, 노출수, 평균 순위, 인기 검색어를 조회합니다.\nGiscus (댓글 API): 블로그에 새로 달린 미응답 댓글이 있는지 스레드 단위로 긁어옵니다.\n\n에이전트는 매일 이 원시 데이터를 한 번에 수집한 뒤, AI 엔진을 태워 유의미한 분석을 진행합니다. 예를 들어 “조회수 대비 예상 수익이 높은 특정 키워드”를 찾아내거나, “갑자기 노출수가 튀는 검색 키워드”를 감지하여 1~2문장의 인사이트와 함께 깔끔한 한국어 마크다운 리포트로 가공합니다.\n그리고 이 최종 리포트는 자동으로 제 메모 앱(Bear)에 #판교뚜벅쵸/지표리포팅 태그를 달아 박제됩니다. 매일 아침 저는 에이전트가 구워다 준 밥상(리포트)만 한눈에 확인하면 되는 구조입니다. 플랫폼 관리자 페이지에 종속될 이유가 완전히 사라진 것이죠.\n\n5. “여긴 제 땅이니까요” — 자유도가 다 내 맘대로\n\n네이버 블로그나 티스토리는 플랫폼이 그어놓은 선 안에서 놀아야 합니다. 레이아웃도 뻔하고, 쓸데없는 제약도 많죠. \n근데 GitHub 블로그는 제 단독주택입니다. 제 맘대로 레이아웃을 뜯어고칠 수 있는 건 기본이고, 내키면 본문 한가운데에 스팸체 생성기 같은 엉뚱한 자바스크립트 코드를 걍 박아버려도 아무도 눈치 주지 않습니다. \n지표 추적이나 수익화도 플랫폼 종속적일 필요가 전혀 없습니다. \n\nGA4나 요즘 잘 나오는 GoatCounter 같은 가벼운 분석 도구도 제 맘대로 연동하면 되고,\n애드센스도 제 입맛대로 달 수 있으니까요.\n\n자유도가 백 퍼센트 보장되다 보니 장난감 조립하듯 블로그를 만지는 재미 자체가 쏠쏠합니다.\n\n마치며과거의 GitHub 블로그가 ‘고독한 삽질의 연속’이었다면, AI 시대의 GitHub 블로그는 ‘AI라는 유능한 조수를 데리고 내 맘대로 짓는 아지트’에 가깝습니다. \n내가 온전히 지배하는 공간에서, 나만의 호흡으로 기록을 쌓아가는 즐거움. 그리고 그 귀찮은 과정을 AI 덕분에 즐거운 놀이로 바꿀 수 있게 된 것. 이게 제가 굳이 지금 GitHub 블로그를 다시 시작한 진짜 이유입니다.\n아.. 쓰다 보니 또 너무 진지해졌네요. 죄송합니다. \n암튼, GitHub 블로그는 귀찮음을 감수할 만큼 충분히 매력적인 놀이터입니다. \n혹시 블로그 개설을 망설이고 계신 분들이 있다면, AI 든든하게 옆에 끼고 한번 본인만의 아지트를 지어보시는 건 어떨까 싶습니다. 😄\n\n                                                  이 글은 Gemini 3.5 Flash와 함께 작성되었습니다    이 포스팅은 판교 뚜벅쵸의 일기장과 YouTube [뚜데] 대본을 통해 구축된 AI 글짓기 페르소나를 기반으로 작성되었습니다. 정적 블로그(Jekyll)에 댓글 및 인기글을 구현한 설계 과정과 모든 지표를 AI로 분석(content-analysis)하는 백엔드 없는 자동화 환경을 다루고 있습니다.\n\n      더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.        판뚜 블로그(panddu.github.io) 방문하기 →  \n","dateCreated":"2026-08-06T20:36:00+09:00","dateModified":"2026-11-22T14:36:04+09:00","datePublished":"2026-08-06T20:36:00+09:00","description":"","headline":"AI 시대에 내가 굳이 깃헙 블로그를 만든 이유","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/","keywords":"판뚜, tech"}</script>
+    <meta name="description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →      목차      0. 블로그를 지어 올린 기술 &amp;amp; AI 라인업    1. 생각을 가볍게 털어놓기에 YouTube는 너무 무겁습니다    2. 이미 방치된 블로그가 2개나 있습니다만    3. GitHub">
+<meta name="keywords" content="판뚜,tech">
+<meta property="og:type" content="blog">
+<meta property="og:title" content="AI 시대에 내가 굳이 깃헙 블로그를 만든 이유">
+<meta property="og:url" content="https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/index.html">
+<meta property="og:site_name" content="밍피디의 개발노트">
+<meta property="og:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →      목차      0. 블로그를 지어 올린 기술 &amp;amp; AI 라인업    1. 생각을 가볍게 털어놓기에 YouTube는 너무 무겁습니다    2. 이미 방치된 블로그가 2개나 있습니다만    3. GitHub">
+<meta property="og:locale" content="ko">
+<meta property="og:image" content="https://img.shields.io/badge/Claude%20Sonnet%205-D97706?style=flat-square&logo=claude&logoColor=white">
+<meta property="og:image" content="https://img.shields.io/badge/Jekyll-CC0000?style=flat-square&logo=jekyll&logoColor=white">
+<meta property="og:image" content="https://img.shields.io/badge/giscus-181717?style=flat-square&logo=github&logoColor=white">
+<meta property="og:image" content="https://img.shields.io/badge/GoatCounter-539C24?style=flat-square">
+<meta property="og:image" content="https://img.shields.io/badge/Google%20Analytics-E37400?style=flat-square&logo=google-analytics&logoColor=white">
+<meta property="og:image" content="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white">
+<meta property="og:image" content="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
+<meta property="og:image" content="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+<meta property="og:updated_time" content="2026-11-22T05:36:04.555Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 시대에 내가 굳이 깃헙 블로그를 만든 이유">
+<meta name="twitter:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →      목차      0. 블로그를 지어 올린 기술 &amp;amp; AI 라인업    1. 생각을 가볍게 털어놓기에 YouTube는 너무 무겁습니다    2. 이미 방치된 블로그가 2개나 있습니다만    3. GitHub">
+<meta name="twitter:image" content="https://img.shields.io/badge/Claude%20Sonnet%205-D97706?style=flat-square&logo=claude&logoColor=white">
+    
+    
+        
+    
+    
+        <meta property="og:image" content="https://mingpd.github.io/assets/images/profile.png">
+    
+    
+    
+    
+
+    <!-- adsense -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({
+                                                      google_ad_client: "ca-pub-4098225824538946",
+                                                      enable_page_level_ads: true
+                                                    });
+    </script>
+
+    <!-- adfit -->
+    <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
+
+    
+    
+      <link rel="canonical" href="https://panddu.github.io/posts/2026/08/why-i-made-github-blog/">
+    
+    <!--STYLES-->
+    <link rel="stylesheet" href="/assets/css/all.css">
+    <link rel="stylesheet" href="/assets/css/jquery.fancybox.css">
+    <link rel="stylesheet" href="/assets/css/thumbs.css">
+    <link rel="stylesheet" href="/assets/css/tranquilpeak.css">
+    <!--STYLES END-->
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-120538979-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-120538979-3');
+    </script>
+
+
+    
+
+    <!-- naver 검색 -->
+    <meta name="naver-site-verification" content="df07f5767cd7467e7500cc0dd730c4f6d87fde99">
+</head>
+
+    <body>
+        <div id="blog">
+            <!-- Define author's picture -->
+
+
+    
+        
+            
+        
+    
+
+<header id="header" data-behavior="2">
+    <i id="btn-open-sidebar" class="fa fa-lg fa-bars"></i>
+    <div class="header-title">
+        <a class="header-title-link" href="/ ">밍피디의 개발노트</a>
+    </div>
+    
+        
+            <a class="header-right-picture " href="#about">
+        
+        
+            <img class="header-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+        </a>
+    
+</header>
+
+            <!-- Define author's picture -->
+
+
+
+        
+    
+
+<nav id="sidebar" data-behavior="2">
+    <div class="sidebar-container">
+        
+            <div class="sidebar-profile">
+                <a href="/#about">
+                    <img class="sidebar-profile-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+                </a>
+                <h4 class="sidebar-profile-name">밍피디</h4>
+                
+                    <h5 class="sidebar-profile-bio"><p>잔망스러운 개발자</p>
+</h5>
+                
+            </div>
+        
+        
+            <ul class="sidebar-buttons">
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="/ " title="홈">
+                    
+                        <i class="sidebar-button-icon fa fa-home" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">홈</span>
+                    </a>
+            </li>
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="https://panddu.github.io/" target="_blank" rel="noopener" title="판뚜 블로그 바로가기">
+                    
+                        <i class="sidebar-button-icon fa fa-external-link-alt" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">판뚜 블로그 바로가기</span>
+                    </a>
+            </li>
+            
+        </ul>
+        
+            <ul class="sidebar-buttons">
+            
+        </ul>
+        
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 대형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="2729007176"></ins>
+                         <script>
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                </td>
+            </tr>
+        </table>
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad-small">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 소형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:180px;height:150px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="9168779678"></ins>
+                    <script>
+                      (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</nav>
+
+            
+            <div id="main" data-behavior="2" class="
+                        hasCoverMetaIn
+                        ">
+                
+<article class="post">
+    
+    
+        <div class="post-header main-content-wrap text-left">
+    
+        <h1 class="post-title">
+            AI 시대에 내가 굳이 깃헙 블로그를 만든 이유
+        </h1>
+    
+    
+        <div class="post-meta">
+    <time datetime="2026-08-06T20:36:00+09:00">
+	
+		    8월 06, 2026
+    	
+    </time>
+    
+        <span>in </span>
+        
+    <a class="category-link" href="/categories/판뚜/">판뚜</a>, <a class="category-link" href="/categories/판뚜/tech/">tech</a>
+
+
+    
+</div>
+
+    
+</div>
+
+    
+    <div class="post-content markdown">
+        <div class="main-content-wrap">
+            <!-- 깃헙 포스트 -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+            <div style="margin: 20px 0 30px; padding: 20px 24px; border: 1px solid #349ef3; border-radius: 8px; background: #f0f7ff; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #2c3e50; font-weight: 600;"><br>    이 글의 원본은 <strong>판교뚜벅쵸 블로그(panddu.github.io)</strong>에 게시되어 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/08/why-i-made-github-blog/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그에서 원문 읽기 →<br>  </a><br></div>
+
+<div class="toc-box"><br>  <p class="toc-title">목차</p><br>  <ul><br>    <li><a href="#tech-stack">0. 블로그를 지어 올린 기술 &amp; AI 라인업</a></li><br>    <li><a href="#heavy-youtube">1. 생각을 가볍게 털어놓기에 YouTube는 너무 무겁습니다</a></li><br>    <li><a href="#abandoned-blogs">2. 이미 방치된 블로그가 2개나 있습니다만</a></li><br>    <li><a href="#github-infrastructure">3. GitHub 인프라를 극한으로 쥐어짜서 백엔드 없이 구현하기</a></li><br>    <li><a href="#ai-analytics">4. YouTube와 블로그의 모든 지표를 AI로 자동 분석하기</a></li><br>    <li><a href="#my-own-land">5. “여긴 제 땅이니까요” — 자유도가 다 내 맘대로</a></li><br>  </ul><br></div>
+
+<p>요즘은 참 편리한 시대입니다. </p>
+<p>클릭 몇 번에 AI가 기가 막힌 글을 써주기도 하고, 벨로그나 미디엄처럼 걍 로그인하고 타이핑만 하면 예쁘게 포스팅되는 플랫폼들이 널려 있거든요.</p>
+<p>근데 저는 지난 5월에 굳이, 진짜 굳이 제 개인 GitHub 블로그(<a href="https://panddu.github.io" target="_blank" rel="noopener">panddu.github.io</a>)를 새로 만들었습니다. </p>
+<p>사실 제 컴퓨터 구석에는 먼지 쌓인 블로그 공동묘지가 이미 두 개나 있습니다. </p>
+<ul>
+<li>옛날에 쓰다 방치한 <strong>티스토리</strong> 하나,</li>
+<li>그리고 또 다른 <strong>구형 GitHub 블로그</strong> 하나.</li>
+</ul>
+<p>원래 블로그라는 게 만들기는 쉬워도 꾸준히 관리하고 글 쓰는 게 세상에서 제일 어렵잖아요? </p>
+<p>그럼에도 불구하고 왜 저는 또다시 GitHub 블로그를 만들었을까요?</p>
+<hr>
+<h2 id="tech-stack">0. 블로그를 지어 올린 기술 &amp; AI 라인업</h2>
+
+<p>어떤 플랫폼을 빌려 쓰는 대신 직접 GitHub 블로그를 지어 올리기로 결정하면서, 제가 고민하여 고른 핵심 기술 스택과 AI 개발 비하인드입니다. 이 블로그는 백엔드 없이 돌아가며, AI의 적극적인 도움을 받아 구축 및 운영되고 있습니다.</p>
+<div style="background: var(--answer-bg, #f6f8ff); border: 1px solid var(--answer-border, #e3e8ff); border-radius: 12px; padding: 20px; margin: 24px 0;"><br>  <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 12px; font-size: 16px; color: var(--ink);"><br>    <svg viewbox="0 0 24 24" width="22" height="22" fill="#5b6cff" style="flex-shrink: 0; display: inline-block; vertical-align: middle;"><br/>      <g><br/>        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><br/>        <path d="M12 8v4l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><br/>      </g><br/>    </svg><br>    <span style="display: inline-block; vertical-align: middle;">AI 듀얼 협업: Claude Sonnet 5 &amp; Gemini 3.5 Flash</span><br>  </div><br>  <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft);"><br>    이 블로그를 개발하고 운영할 때는 두 가지의 뛰어난 AI 모델을 함께 다각도로 활용했습니다. 완전히 분리된 역할은 아니지만, 기술적인 구축은 Claude가, 실제 포스팅 글짓기와 지표 분석은 Gemini가 주요하게 맡아 효율을 극대화했습니다.<br>  </p><br><br>  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;"><br>    <!-- Claude --><br>    <div style="background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px;"><br>      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;"><br>        <a href="https://claude.ai/" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/Claude%20Sonnet%205-D97706?style=flat-square&logo=claude&logoColor=white" alt="Claude Sonnet 5"><br>        </a><br>      </div><br>      <strong style="display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--ink);">블로그 개발 &amp; 구축 주도</strong><br>      <span style="font-size: 12.5px; color: var(--muted); line-height: 1.4; display: block;"><br>        Jekyll 설정 커스텀, GA4 API 연동 파이썬 스크립트 작성, GitHub Actions 설정 등 블로그를 빌드하고 환경을 만드는 기술적인 구축 및 코딩을 리드했습니다.<br>      </span><br>    </div>
+
+<pre><code>&lt;!-- Gemini --&gt;
+&lt;div style=&quot;background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px;&quot;&gt;
+  &lt;div style=&quot;display: flex; align-items: center; gap: 8px; margin-bottom: 8px;&quot;&gt;
+    &lt;a href=&quot;https://deepmind.google/technologies/gemini/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;text-decoration: none;&quot;&gt;
+      &lt;img src=&quot;https://img.shields.io/badge/Gemini%203.5%20Flash-8E75C2?style=flat-square&amp;logo=google-gemini&amp;logoColor=white&quot; alt=&quot;Gemini 3.5 Flash&quot; /&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+  &lt;strong style=&quot;display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--ink);&quot;&gt;포스트 작성 &amp; 지표 분석&lt;/strong&gt;
+  &lt;span style=&quot;font-size: 12.5px; color: var(--muted); line-height: 1.4; display: block;&quot;&gt;
+    AI 글짓기 페르소나를 탑재하여 실제 포스팅 원고를 제 말투대로 작성하고, 매일 자정 YouTube/블로그 복잡한 API 지표를 핵심 위주로 분석·요약하는 역할을 담당하고 있습니다.
+  &lt;/span&gt;
+&lt;/div&gt;
+</code></pre><p>  </p></div><br></div><p></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 28px 0;"><br>  <!-- Card 1: Static Engine --><br>  <div style="background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;"><br>    <div><br>      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;"><br>        <span style="background: var(--chip); color: var(--ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">SITE ENGINE</span><br>        <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/Jekyll-CC0000?style=flat-square&logo=jekyll&logoColor=white" alt="Jekyll"><br>        </a><br>      </div><br>      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Jekyll</h3><br>      <p style="margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;">Ruby 기반 정적 사이트 제너레이터. 테마 커스텀과 SEO 최적화가 자유로워 온전한 내 집 마련의 초석이 되었습니다.</p><br>    </div><br>  </div>
+
+  <!-- Card 2: Comments -->
+  <div style="background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;"><br>    <div><br>      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;"><br>        <span style="background: var(--chip); color: var(--ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">COMMENTS</span><br>        <a href="https://giscus.app/" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/giscus-181717?style=flat-square&logo=github&logoColor=white" alt="giscus"><br>        </a><br>      </div><br>      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Giscus</h3><br>      <p style="margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;">GitHub Discussions를 데이터베이스 삼아 작동하는 실시간 댓글 시스템. 백엔드 서버 없이 완벽한 소통을 구현했습니다.</p><br>    </div><br>  </div>
+
+  <!-- Card 3: GoatCounter -->
+  <div style="background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;"><br>    <div><br>      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;"><br>        <span style="background: var(--chip); color: var(--ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">STATS COUNTER</span><br>        <a href="https://www.goatcounter.com/" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/GoatCounter-539C24?style=flat-square" alt="GoatCounter"><br>        </a><br>      </div><br>      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: var(--ink);">GoatCounter</h3><br>      <p style="margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;">개인정보를 침해하지 않는 초경량 웹 분석기. 실시간 접속을 집계하고 푸터 영역에 전체 방문자 수를 동적으로 노출해 줍니다.</p><br>    </div><br>  </div>
+
+  <!-- Card 4: GA4 -->
+  <div style="background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;"><br>    <div><br>      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;"><br>        <span style="background: var(--chip); color: var(--ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">DETAILED ANALYTICS</span><br>        <a href="https://analytics.google.com/" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/Google%20Analytics-E37400?style=flat-square&logo=google-analytics&logoColor=white" alt="Google Analytics"><br>        </a><br>      </div><br>      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Google Analytics 4</h3><br>      <p style="margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;">상세 유입 통계 및 사용자 이벤트를 추적하는 핵심 분석 도구. 수집된 GA4 원시 데이터는 AI 분석 보고서 작성의 소스가 됩니다.</p><br>    </div><br>  </div>
+
+  <!-- Card 5: Automation -->
+  <div style="background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;"><br>    <div><br>      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;"><br>        <span style="background: var(--chip); color: var(--ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">AUTOMATION</span><br>        <a href="https://github.com/features/actions" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white" alt="GitHub Actions"><br>        </a><br>      </div><br>      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: var(--ink);">GitHub Actions</h3><br>      <p style="margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;">매일 자정 크론 배치로 GA4 API 데이터를 조회하고 인기글 JSON을 갱신해 전체 정적 사이트를 자동 재빌드합니다.</p><br>    </div><br>  </div>
+
+  <!-- Card 6: JavaScript -->
+  <div style="background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;"><br>    <div><br>      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;"><br>        <span style="background: var(--chip); color: var(--ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">FRONTEND LOGIC</span><br>        <a href="https://developer.mozilla.org/ko/docs/Web/JavaScript" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"><br>        </a><br>      </div><br>      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Vanilla JS</h3><br>      <p style="margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;">인기글 목록 노출 렌더링, 48시간 이내 포스트 ‘N’ 마크(빨간점) 자동 판별/표시, 그리고 GoatCounter API 데이터를 비동기로 페치하여 방문자 수를 출력하는 동적 프론트엔드 기능을 수행합니다.</p><br>    </div><br>  </div>
+
+  <!-- Card 7: Python -->
+  <div style="background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;"><br>    <div><br>      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;"><br>        <span style="background: var(--chip); color: var(--ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">DATA SCRIPTS</span><br>        <a href="https://www.python.org/" target="_blank" rel="external nofollow noopener noreferrer" style="text-decoration: none;"><br>          <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"><br>        </a><br>      </div><br>      <h3 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Python</h3><br>      <p style="margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;">Google Analytics (GA4) API와의 백엔드 연동을 처리하여 조회수를 조회하고, 블로그 내에서 읽을 수 있게 인기글 JSON 파일(<code>_data/popular_posts.json</code>)로 가공 및 갱신해 주는 자동화 배치를 수행합니다.</p><br>    </div><br>  </div><br></div>
+
+<hr>
+<h2 id="heavy-youtube">1. 생각을 가볍게 털어놓기에 YouTube는 너무 무겁습니다</h2>
+
+<p>YouTube 영상 하나 만들려면 정말 영혼을 갈아 넣어야 합니다.</p>
+<ul>
+<li>기획 및 스크립트 작성</li>
+<li>촬영 장비 세팅 및 촬영</li>
+<li>지루한 컷 편집과 자막 노동…</li>
+</ul>
+<p>솔직히 주말이 통째로 날아갑니다. 직장 생활하면서 가볍게 제 생각이나 개발 에피소드를 그때그때 털어놓고 소통하고 싶었는데, 제작 공수가 너무 커서 부담스럽더라고요. </p>
+<p>결국 텍스트로 돌아와야만 했습니다. </p>
+<hr>
+<h2 id="abandoned-blogs">2. 이미 방치된 블로그가 2개나 있습니다만</h2>
+
+<p>“어차피 또 안 쓰고 방치할 거 아니야?”라는 합리적인 의심이 드는 게 당연합니다. 실제로 이미 망해서 버려진 전과가 두 개나 있으니까요.</p>
+<p>근데 이번엔 다릅니다. 저에게는 믿는 구석이 있거든요. <strong>바로 AI입니다.</strong></p>
+<p>예전에는 블로그 글 하나 쓰려면 하얀 화면 붙잡고 한 시간 동안 머리를 쥐어짜야 했는데, 이제는 AI가 초안을 기가 막히게 잡아줍니다. 그냥 해주는 게 아니라 제 스타일대로 해줍니다. </p>
+<p>제가 평소에 썼던 일기장이나 YouTube [<a href="https://www.youtube.com/playlist?list=PLwS0fW8o-CUlHM7LI40ir2QXxmh4d7D94" target="_blank" rel="external nofollow noopener noreferrer">뚜데</a>] 시리즈 대본을 싹 긁어다가 AI에게 제 말투와 관점을 제대로 학습(페르소나 구축)시켜 놨거든요. 덕분에 제가 생각나는 아이디어나 기술적인 요점 몇 줄만 툭 던지면, 찰떡같이 제 톤앤매너로 글을 뽑아줍니다. </p>
+<p>심지어 예전에 방치되어 있던 블로그 두 곳의 글들도 AI를 시켜서 마이그레이션을 뚝딱 끝냈습니다. 포맷 변환 같은 귀찮은 노가다를 AI가 대신해주니, 아주 쉽게 새 블로그로 글들을 다 이관하고 판뚜 블로그 하나로 일원화에 성공할 수 있었습니다. </p>
+<p>관리 허들이 10분의 1로 줄어든 셈이죠.</p>
+<hr>
+<h2 id="github-infrastructure">3. GitHub 인프라를 극한으로 쥐어짜서 백엔드 없이 구현하기</h2>
+
+<p>기왕 GitHub 블로그를 다시 만드는 거, 서버 한 줄 띄우지 않고 GitHub가 제공하는 인프라 생태계를 백엔드 삼아 구현해보고 싶었습니다. </p>
+<p>서버도 없고 데이터베이스(DB)도 없는 ‘정적 블로그(Static Blog)’라는 제약이 있었지만, GitHub의 공짜 인프라를 잘 조합하니 훌륭한 백엔드 아키텍처가 나왔습니다.</p>
+<p>전체적인 데이터 흐름과 자동화 파이프라인은 대략 다음과 같은 구조로 돌아갑니다.</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    visitor[방문자]</span><br><span class="line">    gh_pages[GitHub&lt;br/&gt;Pages]</span><br><span class="line">    jekyll[Jekyll&lt;br/&gt;Engine]</span><br><span class="line">    giscus[&quot;&amp;nbsp;&amp;nbsp;Giscus&amp;nbsp;&amp;nbsp;&quot;]</span><br><span class="line">    gh_discussions[(&quot;&amp;nbsp;&amp;nbsp;GitHub&amp;nbsp;&amp;nbsp;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Discussions&amp;nbsp;&amp;nbsp;&quot;)]</span><br><span class="line">    ga4[Google&lt;br/&gt;Analytics 4]</span><br><span class="line">    gh_actions[GitHub&lt;br/&gt;Actions]</span><br><span class="line">    ai_agent[AI Agent]</span><br><span class="line">    bear[Bear&lt;br/&gt;메모 앱]</span><br><span class="line"></span><br><span class="line">    visitor --&gt;|접속| gh_pages</span><br><span class="line">    gh_pages &lt;--&gt;|정적 빌드| jekyll</span><br><span class="line">    visitor --&gt;|댓글 작성| giscus</span><br><span class="line">    gh_pages --&gt;|조회수 기록| ga4</span><br><span class="line">    giscus --&gt;|Discussions API| gh_discussions</span><br><span class="line">    ga4 --&gt;|Data API| gh_actions</span><br><span class="line">    gh_actions --&gt;|커밋 &amp; 푸시| jekyll</span><br><span class="line">    ai_agent &lt;--&gt;|지표 수집 &amp; 분석| gh_actions</span><br><span class="line">    ai_agent --&gt;|지표 리포팅| bear</span><br></pre></td></tr></table></figure>
+<h3 id="💬-댓글-시스템은-Giscus로-GitHub-Discussions-활용"><a href="#💬-댓글-시스템은-Giscus로-GitHub-Discussions-활용" class="headerlink" title="💬 댓글 시스템은 Giscus로 (GitHub Discussions 활용)"></a>💬 댓글 시스템은 Giscus로 (GitHub Discussions 활용)</h3><p>댓글 데이터를 저장할 DB와 서버를 직접 구축하는 건 너무 귀찮은 일입니다. 그래서 GitHub 레포의 Discussions를 백엔드 DB 삼아 댓글을 보여주는 오픈소스 라이브러리인 <a href="https://giscus.app" target="_blank" rel="external nofollow noopener noreferrer">Giscus</a>를 채택했습니다. </p>
+<p>이걸 쓰면 제가 관리할 DB 인프라가 0이 된다는 엄청난 장점이 있지만, 반대로 <strong>‘댓글을 달려면 방문자도 GitHub 로그인을 해야 한다’</strong>는 치명적인 진입장벽이 존재합니다. </p>
+<p>뭐, 어차피 제 블로그에 들어와서 댓글까지 남겨주실 분들이라면 대부분 GitHub 계정 하나쯤은 있는 개발자분들일 거라는 정신 승리와 함께 타협을 봤습니다.</p>
+<p>참고로 Giscus를 설정할 때 깃허브 Discussions의 카테고리를 <strong>‘Announcements(공지사항)’</strong> 타입으로 지정해 두는 게 나름의 운영 꿀팁입니다. 왜냐하면 Discussions의 카테고리 타입별로 권한 규격이 다르기 때문인데요. <code>General</code>이나 <code>Q&amp;A</code> 같은 카테고리는 깃허브 로그인만 하면 방문자가 레포에 직접 들어와 아무 토론 글이나 마구 써재낄 수 있어서 댓글 DB가 스팸 글로 오염될 수 있습니다. 반면 <code>Announcements</code> 타입은 <strong>오직 레포 관리자(혹은 권한을 위임받은 Giscus 봇)만 새 글(스레드)을 열 수 있고, 방문자는 오직 열린 글 아래에 댓글과 대댓글만 달 수 있도록 제한</strong>됩니다. 블로그 포스트별 댓글 스레드만 깔끔하게 격리해서 보호하기에는 이만한 카테고리가 없는 셈이죠.</p>
+<h3 id="📈-인기글-및-뉴뱃지-빨간점-갱신을-위한-정적-빌드-자동화"><a href="#📈-인기글-및-뉴뱃지-빨간점-갱신을-위한-정적-빌드-자동화" class="headerlink" title="📈 인기글 및 뉴뱃지(빨간점) 갱신을 위한 정적 빌드 자동화"></a>📈 인기글 및 뉴뱃지(빨간점) 갱신을 위한 정적 빌드 자동화</h3><p>DB가 없다 보니 사용자가 들어올 때마다 실시간 조회수가 긁어와 인기글을 보여주는 기능이 불가능했습니다. 그렇다고 클라이언트 단에서 구글 API를 직접 호출하는 건 보안이나 성능상 불가했고요.</p>
+<p>결국 저는 주기적 배치성으로 데이터를 구워버리는 우회로를 썼습니다.</p>
+<ol>
+<li>파이썬 표준 라이브러리만 사용해 <a href="https://analytics.google.com" target="_blank" rel="external nofollow noopener noreferrer">GA4(구글 애널리틱스 4)</a> API에서 조회수 데이터를 긁어옵니다.</li>
+<li>긁어온 인기글 정보를 블로그 내부의 <code>_data/popular_posts.json</code>에 저장하는 파이썬 스크립트를 작성합니다.</li>
+<li>이 스크립트를 <strong>GitHub 액션(GitHub Actions)</strong>으로 매일 한국 시간 자정(<code>0 15 * * *</code> UTC)에 돌리도록 크론 설정해두었습니다.</li>
+</ol>
+<p>액션이 돌아서 갱신된 JSON을 GitHub 레포에 푸시하면, GitHub 페이지의 호스팅 인프라가 알아서 새 데이터를 기준으로 정적 블로그를 재빌드해서 뿌려주는 구조입니다.</p>
+<p>여기서 재미있는 부수 효과(Side effect)가 하나 더 생깁니다. 제 블로그는 포스트를 쓴 지 48시간 이내의 글에만 ‘N’ 마크나 ‘빨간점(뉴뱃지)’을 띄우도록 빌드 타임스탬프 기반으로 설계되어 있습니다. </p>
+<p>일반적인 정적 블로그라면 새 글을 올리지 않고 방치할 경우, 이미 작성한 지 며칠이 지난 글도 재빌드가 돌지 않아 빨간점이 계속 켜져 있는 문제가 발생합니다. </p>
+<p>하지만 매일 밤 자정마다 인기글 데이터를 갱신하느라 GitHub 액션이 알아서 사이트를 재빌드해주기 때문에, <strong>오래된 글의 빨간점이 제가 신경 쓰지 않아도 매일 알아서 갱신되어 자동으로 꺼지게 해결되었습니다.</strong></p>
+<p>무료에 대역폭도 무제한인 GitHub의 호스팅(GitHub Pages), 자동화 파이프라인(GitHub Actions), 데이터베이스(GitHub Discussions) 인프라를 쏙쏙 골라 써서 완성도 높은 블로그를 구축하는 맛이 쏠쏠했습니다.</p>
+<hr>
+<h2 id="ai-analytics">4. YouTube와 블로그의 모든 지표를 AI로 자동 분석하기</h2>
+
+<p>블로그를 운영하다 보면 조회수는 잘 나오는지, 어디서 유입되는지 분석하고 피드백을 얻는 과정이 필수적입니다. 보통은 GA4나 구글 서치 콘솔, YouTube 스튜디오 등 관리자 화면을 일일이 열어보는 귀찮은 과정을 거치죠.</p>
+<p>하지만 GitHub 블로그와 AI 에이전트를 연동해 두니, 이 지표 분석마저 완벽한 자동화 파이프라인으로 엮을 수 있게 되었습니다.</p>
+<h3 id="🤖-AI-기반의-Content-Analysis-파이프라인"><a href="#🤖-AI-기반의-Content-Analysis-파이프라인" class="headerlink" title="🤖 AI 기반의 Content-Analysis 파이프라인"></a>🤖 AI 기반의 Content-Analysis 파이프라인</h3><p>저는 제 개인 AI 에이전트와 API들을 연계해 YouTube와 블로그의 모든 지표를 한 번에 긁어와 리포팅을 자동화하는 시스템을 구축했습니다. 에이전트가 뒤에서 다음과 같은 인프라와 통신합니다.</p>
+<ul>
+<li><strong>YouTube API &amp; Analytics API</strong>: 최신 영상의 성과(조회수, 좋아요)뿐만 아니라, <strong>영상별 예상 수익</strong>, <strong>트래픽 소스 비중</strong>, YouTube 내 <strong>유입 검색어 Top 10</strong>까지 수집합니다.</li>
+<li><strong>GA4 &amp; 구글 서치 콘솔 API</strong>: <a href="https://analytics.google.com" target="_blank" rel="external nofollow noopener noreferrer">GA4</a> &amp; <a href="https://search.google.com/search-console" target="_blank" rel="external nofollow noopener noreferrer">구글 서치 콘솔</a> API를 활용해 블로그의 최근 페이지뷰, 세션, 참여율 데이터와 더불어 구글 포털을 통한 <strong>검색 클릭수, 노출수, 평균 순위, 인기 검색어</strong>를 조회합니다.</li>
+<li><strong>Giscus (댓글 API)</strong>: 블로그에 새로 달린 <strong>미응답 댓글</strong>이 있는지 스레드 단위로 긁어옵니다.</li>
+</ul>
+<p>에이전트는 매일 이 원시 데이터를 한 번에 수집한 뒤, AI 엔진을 태워 유의미한 분석을 진행합니다. 예를 들어 “조회수 대비 예상 수익이 높은 특정 키워드”를 찾아내거나, “갑자기 노출수가 튀는 검색 키워드”를 감지하여 1~2문장의 인사이트와 함께 깔끔한 한국어 마크다운 리포트로 가공합니다.</p>
+<p>그리고 이 최종 리포트는 자동으로 제 메모 앱(Bear)에 <code>#판교뚜벅쵸/지표리포팅</code> 태그를 달아 박제됩니다. 매일 아침 저는 에이전트가 구워다 준 밥상(리포트)만 한눈에 확인하면 되는 구조입니다. 플랫폼 관리자 페이지에 종속될 이유가 완전히 사라진 것이죠.</p>
+<hr>
+<h2 id="my-own-land">5. “여긴 제 땅이니까요” — 자유도가 다 내 맘대로</h2>
+
+<p>네이버 블로그나 티스토리는 플랫폼이 그어놓은 선 안에서 놀아야 합니다. 레이아웃도 뻔하고, 쓸데없는 제약도 많죠. </p>
+<p>근데 GitHub 블로그는 제 단독주택입니다. 제 맘대로 레이아웃을 뜯어고칠 수 있는 건 기본이고, 내키면 본문 한가운데에 <a href="https://panddu.github.io/posts/2019/04/spammaker/" target="_blank" rel="noopener">스팸체 생성기</a> 같은 엉뚱한 자바스크립트 코드를 걍 박아버려도 아무도 눈치 주지 않습니다. </p>
+<p>지표 추적이나 수익화도 플랫폼 종속적일 필요가 전혀 없습니다. </p>
+<ul>
+<li><a href="https://analytics.google.com" target="_blank" rel="external nofollow noopener noreferrer">GA4</a>나 요즘 잘 나오는 <a href="https://www.goatcounter.com" target="_blank" rel="external nofollow noopener noreferrer">GoatCounter</a> 같은 가벼운 분석 도구도 제 맘대로 연동하면 되고,</li>
+<li>애드센스도 제 입맛대로 달 수 있으니까요.</li>
+</ul>
+<p>자유도가 백 퍼센트 보장되다 보니 장난감 조립하듯 블로그를 만지는 재미 자체가 쏠쏠합니다.</p>
+<hr>
+<h3 id="마치며"><a href="#마치며" class="headerlink" title="마치며"></a>마치며</h3><p>과거의 GitHub 블로그가 ‘고독한 삽질의 연속’이었다면, AI 시대의 GitHub 블로그는 ‘AI라는 유능한 조수를 데리고 내 맘대로 짓는 아지트’에 가깝습니다. </p>
+<p>내가 온전히 지배하는 공간에서, 나만의 호흡으로 기록을 쌓아가는 즐거움. 그리고 그 귀찮은 과정을 AI 덕분에 즐거운 놀이로 바꿀 수 있게 된 것. 이게 제가 굳이 지금 GitHub 블로그를 다시 시작한 진짜 이유입니다.</p>
+<p>아.. 쓰다 보니 또 너무 진지해졌네요. 죄송합니다. </p>
+<p>암튼, GitHub 블로그는 귀찮음을 감수할 만큼 충분히 매력적인 놀이터입니다. </p>
+<p>혹시 블로그 개설을 망설이고 계신 분들이 있다면, AI 든든하게 옆에 끼고 한번 본인만의 아지트를 지어보시는 건 어떨까 싶습니다. 😄</p>
+<hr>
+<div style="background: var(--answer-bg, #f6f8ff); border: 1px solid var(--answer-border, #e3e8ff); border-radius: 8px; padding: 16px 20px; margin: 24px 0 28px; font-size: 14.5px; line-height: 1.6; color: var(--ink);"><br>  <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px; font-size: 15.5px; color: var(--ink);"><br>    <svg viewbox="0 0 24 24" width="20" height="20" fill="#4B9CD3" style="flex-shrink: 0; display: inline-block; vertical-align: middle; margin-top: -2px;"><br/>      <g><br/>        <rect x="10.5" y="1" width="3" height="22" rx="1.5"/><br/>        <rect x="10.5" y="1" width="3" height="22" rx="1.5" transform="rotate(60 12 12)"/><br/>        <rect x="10.5" y="1" width="3" height="22" rx="1.5" transform="rotate(120 12 12)"/><br/>      </g><br/>    </svg><br>    <span style="display: inline-block; vertical-align: middle;">이 글은 Gemini 3.5 Flash와 함께 작성되었습니다</span><br>  </div><br>  이 포스팅은 판교 뚜벅쵸의 일기장과 YouTube [<a href="https://www.youtube.com/playlist?list=PLwS0fW8o-CUlHM7LI40ir2QXxmh4d7D94" target="_blank" rel="external nofollow noopener noreferrer">뚜데</a>] 대본을 통해 구축된 AI 글짓기 페르소나를 기반으로 작성되었습니다. 정적 블로그(Jekyll)에 댓글 및 인기글을 구현한 설계 과정과 모든 지표를 AI로 분석(<code>content-analysis</code>)하는 백엔드 없는 자동화 환경을 다루고 있습니다.<br></div>
+
+<div style="margin: 40px 0 20px; padding: 20px 24px; border: 1px solid #eaecef; border-radius: 8px; background: #fafbfc; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #5d686f;"><br>    더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/08/why-i-made-github-blog/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그(panddu.github.io) 방문하기 →<br>  </a><br></div>
+
+            
+
+        </div>
+    </div>
+    <div id="post-footer" class="post-footer main-content-wrap">
+        <!-- 깃헙 포스트 -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">태그</span><br>
+                
+    <a class="tag tag--primary tag--small t-link" href="/tags/tech/">tech</a> <a class="tag tag--primary tag--small t-link" href="/tags/판뚜/">판뚜</a>
+
+            </div>
+        
+
+
+
+
+        <!--밍피디가 커스터마이징 해본 관련 글 영역-->
+        
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">관련 글</span><br>
+                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/02/panddu/2026-08-02-panddu-ai-workflow/" title="Kotlin으로 LLM 연동부터 Whisper 자막 자동화, QnA 분류까지 나의 AI 활용 예시" rel="bookmark">Kotlin으로 LLM 연동부터 Whisper 자막 자동화, QnA 분류까지 나의 AI 활용 예시</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/04/panddu/2026-08-04-ai-persona-training/" title="영상 초안 뽑기 자동화, AI한테 대체 어떻게 학습시킨 걸까요?" rel="bookmark">영상 초안 뽑기 자동화, AI한테 대체 어떻게 학습시킨 걸까요?</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/05/panddu/2026-08-05-contents-analytics-api-correlation/" title="뇌피셜 대신 구글 API로: 유튜브와 블로그 지표의 숨겨진 상관관계 분석" rel="bookmark">뇌피셜 대신 구글 API로: 유튜브와 블로그 지표의 숨겨진 상관관계 분석</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/12/panddu/2026-08-12-adsense-rejection-diary-1/" title="애드고시 리젝당하다 1편" rel="bookmark">애드고시 리젝당하다 1편</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/23/panddu/2026-08-23-adsense-rejection-diary-2/" title="애드고시 리젝당하다 2편 - 수동 색인도 안 될 때의 또 다른 시도" rel="bookmark">애드고시 리젝당하다 2편 - 수동 색인도 안 될 때의 또 다른 시도</a></h3></div></li></ul>
+            </div>
+        
+        <!-- 끝 -->
+
+        
+            <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/08/panddu/2026-08-08-ai-coding-sentiment/" data-tooltip="AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?" aria-label="이전: AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/05/panddu/2026-08-05-contents-analytics-api-correlation/" data-tooltip="뇌피셜 대신 구글 API로: 유튜브와 블로그 지표의 숨겨진 상관관계 분석" aria-label="다음: 뇌피셜 대신 구글 API로: 유튜브와 블로그 지표의 숨겨진 상관관계 분석">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+        
+
+        <!-- 깃헙 관련글 밑 -->
+        <!--<ins class="adsbygoogle"-->
+             <!--style="display:block"-->
+             <!--data-ad-client="ca-pub-4098225824538946"-->
+             <!--data-ad-slot="4860470205"-->
+             <!--data-ad-format="auto"-->
+             <!--data-full-width-responsive="true"></ins>-->
+        <!--<script>-->
+          <!--(adsbygoogle = window.adsbygoogle || []).push({});-->
+        <!--</script>-->
+        <!--<br>-->
+
+        
+            
+                <div id="disqus_thread">
+    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+            
+        
+    </div>
+</article>
+
+
+
+                <footer id="footer" class="main-content-wrap">
+    <span class="copyrights">
+        Copyrights &copy; 2026 밍피디. All Rights Reserved.
+    </span>
+</footer>
+
+            </div>
+            
+                <div id="bottom-bar" class="post-bottom-bar" data-behavior="2">
+                    <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/08/panddu/2026-08-08-ai-coding-sentiment/" data-tooltip="AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?" aria-label="이전: AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/05/panddu/2026-08-05-contents-analytics-api-correlation/" data-tooltip="뇌피셜 대신 구글 API로: 유튜브와 블로그 지표의 숨겨진 상관관계 분석" aria-label="다음: 뇌피셜 대신 구글 API로: 유튜브와 블로그 지표의 숨겨진 상관관계 분석">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+                </div>
+                
+    <div id="share-options-bar" class="share-options-bar" data-behavior="2">
+        <i id="btn-close-shareoptions" class="fa fa-times"></i>
+        <ul class="share-options">
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-facebook" aria-hidden="true"></i><span>Share on Facebook</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-twitter" aria-hidden="true"></i><span>Share on Twitter</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-google-plus" aria-hidden="true"></i><span>Share on Google+</span>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+
+
+            
+        </div>
+        
+
+
+    
+        
+    
+
+<div id="about">
+    <div id="about-card">
+        <div id="about-btn-close">
+            <i class="fa fa-times"></i>
+        </div>
+        
+            <img id="about-card-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+            <h4 id="about-card-name">밍피디</h4>
+        
+            <div id="about-card-bio"><p>잔망스러운 개발자</p>
+</div>
+        
+        
+            <div id="about-card-job">
+                <i class="fa fa-briefcase"></i>
+                <br>
+                <p>개발자</p>
+
+            </div>
+        
+        
+            <div id="about-card-location">
+                <i class="fa fa-map-marker-alt"></i>
+                <br>
+                판교, 대한민국
+            </div>
+        
+    </div>
+</div>
+
+        
+        
+<div id="cover" style="background-image:url('/assets/images/bg.jpg');"></div>
+        <!--SCRIPTS-->
+<script src="/assets/js/jquery.js"></script>
+<script src="/assets/js/jquery.fancybox.js"></script>
+<script src="/assets/js/thumbs.js"></script>
+<script src="/assets/js/tranquilpeak.js"></script>
+<!--SCRIPTS END-->
+
+    
+        <script>
+             var disqus_config = function () {
+                 this.page.url = 'https://mingpd.github.io/2026/08/06/panddu/2026-08-06-why-i-made-github-blog/';
+                 
+                    this.page.identifier = '2026/08/06/panddu/2026-08-06-why-i-made-github-blog/';
+                 
+             };
+            (function() {
+                var d = document, s = d.createElement('script');
+                var disqus_shortname = 'mingpidi';
+                s.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+
+                s.setAttribute('data-timestamp', +new Date());
+                (d.head || d.body).appendChild(s);
+            })();
+        </script>
+    
+
+
+
+    </body>
+</html>

@@ -3,6 +3,48 @@
 
 
     <url>
+        <loc>https://mingpd.github.io/tags/comms/</loc>
+        <lastmod>2026-11-22T05:36:04.557Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/tags/essay/</loc>
+        <lastmod>2026-11-22T05:36:04.557Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/tags/%ED%8C%90%EB%9A%9C/</loc>
+        <lastmod>2026-11-22T05:36:04.557Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/tags/review/</loc>
+        <lastmod>2026-11-22T05:36:04.556Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/tags/tech/</loc>
+        <lastmod>2026-11-22T05:36:04.556Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/tags/daily/</loc>
+        <lastmod>2026-11-22T05:36:04.554Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
         <loc>https://mingpd.github.io/tags/%EA%B4%91%EA%B3%A0%EC%B2%B4/</loc>
         <lastmod>2026-11-18T12:00:48.035Z</lastmod>
         <changefreq>weekly</changefreq>

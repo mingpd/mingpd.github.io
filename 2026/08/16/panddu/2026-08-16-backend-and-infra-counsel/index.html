@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="밍피디의 개발노트">
+    <title>백엔드 개발자와 인프라 직무 전향 고민 - 밍피디의 개발노트</title>
+    <meta name="author" content="밍피디">
+    
+        <meta name="keywords" content="개발,developer,">
+    
+    
+        <link rel="icon" href="https://mingpd.github.io/assets/images/favicon.png">
+    
+    
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
+    
+    <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →  \n\n뚜쪽상담소에 접수된 백엔드 개발자와 인프라/DevOps 직무 전향에 대한 질문과 답변입니다.\n                                          183            하마            취업/진로/학업                                INTP            ·            2026.08.11                                    안녕하세요! 2년 1개월 정도 경력을 가진 개발자입니다.예전부터 유튜브를 꾸준히 보고 있었는데, 이렇게 직접적으로 질문을 드리는 건 처음이네요 ㅎㅎ저는 방송 솔루션 업체에서 개발자로 근무하다가 퇴사했고, 현재 이직을 준비하고 있습니다.기존에는 Java/Spring 기반 CMS, NRCS 등의 유지보수 및 기능 개발을 주로 했고, Spring Boot 기반 인터페이스 서버 개발, FCM 푸시 시스템 구축, 모바일 앱 개발, 일부 서버 및 인프라 구성 업무도 경험했습니다.다만 앞으로의 커리어를 백엔드 개발자 쪽으로 더 깊게 가져갈지, 인프라/클라우드 쪽으로 확장할지 고민이 있습니다.현업 채용공고를 보다 보면 AWS 같은 클라우드 경험이나 Docker, Kubernetes, CI/CD 등의 경험을 중요하게 보는 것 같은데, 제가 근무했던 환경은 온프레미스가 대부분이었습니다.서버 구축이나 운영에도 일부 참여했지만, 스스로 생각하기에는 개발 업무가 메인이었고 인프라는 곁다리로 경험한 수준이라는 생각이 들어서, 이 경험을 가지고 인프라 직무를 목표로 해도 될지 고민이 됩니다.현재까지 주요 경험은 아래와 같습니다. Java/Spring 기반 CMS·NRCS 유지보수 및 신규 기능 개발 Controller / Service / DB Query / Front 개발 Spring Boot 기반 REST API 및 시스템 간 인터페이스 서버 개발 FCM 기반 모바일 푸시 시스템 설계·개발 Adobe Premiere Pro CEP 패널 및 CMS 연동 신규 모바일 솔루션 설계·개발·배포 참여 DB 구조 및 관리 UI 개선 온프레미스 서버 초기 구축 및 운영 안정화 참여* 고객사 시스템 유지보수 및 장애 대응이런 경력을 가진 상황이라면1. 백엔드 개발자로 방향을 잡고 인프라 역량을 추가하는 것이 좋을지,2. 아니면 지금부터 클라우드·DevOps 쪽을 공부해서 인프라 직무로 전환을 준비해도 괜찮을지,3. 인프라 쪽을 목표로 한다면 현재 경력에서 어떤 부분을 보완하는 것이 가장 중요할지조언을 한번 여쭤보고 싶습니다.긴 글 읽어주셔서 감사합니다!                          📝 답변          2026.08.16                      하마님 반갑습니다. 예전부터 유튜브 꾸준히 봐주셨다니 너무 감사드립니다.2년 1개월 정도 경력이시면 아직은 주니어이신데, 사실 2년 차 경력 하나만 가지고 앞으로의 진로를 딱 부러지게 어느 한쪽으로 결정하기는 참 어려운 감이 있습니다. 그래서 지금은 개발이든 인프라든 양쪽 모두 가능성이 활짝 열려 있는 시기라고 생각해요.보내주신 이력과 주요 경험을 보니까 확실히 개발자로서 딱딱 떨어지는 굵직한 개발 중심의 요소들이 많으시네요. 제 얇은 경험을 바탕으로 걍 편하게 조언을 드려보자면요.1. 백엔드로 방향을 잡으신다면: 도메인 이해도가 핵심 무기입니다적어주신 주요 경험들이 너무 개발 기술 중심으로만 치우쳐 있는 감이 있는데요. 만약 백엔드 개발자로서 롱런하고 싶으시다면, 여기에 ‘내가 일했던 도메인(방송 솔루션, CMS 등)의 특성을 얼마나 잘 이해하고 비즈니스에 녹여냈는지’를 이력서와 면접에서 적극적으로 어필해 보세요. ‘나는 도메인에 대한 이해도가 높아서 어떤 낯선 도메인의 회사에 가더라도 비즈니스를 빠르게 파악하고 잘해낼 수 있는 사람이다’라는 걸 증명하는 게 정말 중요합니다. 지금 나열하신 기술들은 백엔드 개발자라면 어디서나 대부분 경험하는 것들이기 때문에, 기술 자체만으로는 차별점이 드러나기 어려울 수 있어서 이렇게 말씀드려 봤습니다.2. 인프라 방향에 대해서는…사실 저도 인프라 전문이 아니라 개발자 포지션이다 보니 DevOps나 인프라 직무 자체에 대해 깊게 조언을 드리기는 좀 조심스럽습니다. 하지만 개발자 관점에서 보면, 온프레미스 경험이든 컨테이너 기반 경험이든 본질은 크게 상관이 없다고 생각해요. 요즘은 인프라 레벨이 개발자에게도 그렇게 넘지 못할 거대한 허들이 아니거든요. 물론 회사에서 그 업무를 전담으로 하는 조직은 어디에나 있겠지만, 앞으로 단순 인프라 구축 및 운영 역할에 대해선 존재감이 점점 줄어들지 않을까 조심스레 얘기해 봅니다.3. 제가 해드릴 수 있는 조언은…결국 제가 드릴 수 있는 조언은 백엔드 개발자 방향에 한정해서인데요. ‘기본적인 소프트웨어 개발 역량’과 ‘인프라 레벨의 이해도(온프레미스 운영 경험 등)’를 든든한 기본 베이스로 깔아두는 것입니다. 그리고 그 기본 베이스 위에 ‘내가 원하는 특정 도메인에 대한 특성’을 얹어서 나만의 엣지를 가져가는 것입니다. 이게 장기적으로 개발자로서 성공할 수 있는 가장 확실한 길인 것 같습니다.제가 인프라나 DevOps 분야의 전문 경험이 없다 보니 그쪽 전망에 대해 깊이 있는 시각을 전달해 드리기는 조금 조심스럽습니다. 그래서 원하시는 답이 되었을지 잘 모르겠네요.퇴사 후 진로에 고민이 많으실 텐데, 본인의 경험들을 잘 융합해서 하마님만의 강력한 무기를 만들어 가시길 바라겠습니다. 항상 응원하겠습니다. 화이팅!                              \n\n      더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.        판뚜 블로그(panddu.github.io) 방문하기 →  \n","dateCreated":"2026-08-16T21:00:00+09:00","dateModified":"2026-11-22T14:36:04+09:00","datePublished":"2026-08-16T21:00:00+09:00","description":"","headline":"백엔드 개발자와 인프라 직무 전향 고민","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/","keywords":"판뚜, comms"}</script>
+    <meta name="description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    뚜쪽상담소에 접수된 백엔드 개발자와 인프라/DevOps 직무 전향에 대한 질문과 답변입니다.                                           183            하마">
+<meta name="keywords" content="판뚜,comms">
+<meta property="og:type" content="blog">
+<meta property="og:title" content="백엔드 개발자와 인프라 직무 전향 고민">
+<meta property="og:url" content="https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/index.html">
+<meta property="og:site_name" content="밍피디의 개발노트">
+<meta property="og:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    뚜쪽상담소에 접수된 백엔드 개발자와 인프라/DevOps 직무 전향에 대한 질문과 답변입니다.                                           183            하마">
+<meta property="og:locale" content="ko">
+<meta property="og:updated_time" content="2026-11-22T05:36:04.555Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="백엔드 개발자와 인프라 직무 전향 고민">
+<meta name="twitter:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.        판뚜 블로그에서 원문 읽기 →    뚜쪽상담소에 접수된 백엔드 개발자와 인프라/DevOps 직무 전향에 대한 질문과 답변입니다.                                           183            하마">
+    
+    
+        
+    
+    
+        <meta property="og:image" content="https://mingpd.github.io/assets/images/profile.png">
+    
+    
+    
+    
+
+    <!-- adsense -->
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({
+                                                      google_ad_client: "ca-pub-4098225824538946",
+                                                      enable_page_level_ads: true
+                                                    });
+    </script>
+
+    <!-- adfit -->
+    <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
+
+    
+    
+      <link rel="canonical" href="https://panddu.github.io/posts/2026/08/backend-and-infra-counsel/">
+    
+    <!--STYLES-->
+    <link rel="stylesheet" href="/assets/css/all.css">
+    <link rel="stylesheet" href="/assets/css/jquery.fancybox.css">
+    <link rel="stylesheet" href="/assets/css/thumbs.css">
+    <link rel="stylesheet" href="/assets/css/tranquilpeak.css">
+    <!--STYLES END-->
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-120538979-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-120538979-3');
+    </script>
+
+
+    
+
+    <!-- naver 검색 -->
+    <meta name="naver-site-verification" content="df07f5767cd7467e7500cc0dd730c4f6d87fde99">
+</head>
+
+    <body>
+        <div id="blog">
+            <!-- Define author's picture -->
+
+
+    
+        
+            
+        
+    
+
+<header id="header" data-behavior="2">
+    <i id="btn-open-sidebar" class="fa fa-lg fa-bars"></i>
+    <div class="header-title">
+        <a class="header-title-link" href="/ ">밍피디의 개발노트</a>
+    </div>
+    
+        
+            <a class="header-right-picture " href="#about">
+        
+        
+            <img class="header-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+        </a>
+    
+</header>
+
+            <!-- Define author's picture -->
+
+
+
+        
+    
+
+<nav id="sidebar" data-behavior="2">
+    <div class="sidebar-container">
+        
+            <div class="sidebar-profile">
+                <a href="/#about">
+                    <img class="sidebar-profile-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+                </a>
+                <h4 class="sidebar-profile-name">밍피디</h4>
+                
+                    <h5 class="sidebar-profile-bio"><p>잔망스러운 개발자</p>
+</h5>
+                
+            </div>
+        
+        
+            <ul class="sidebar-buttons">
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="/ " title="홈">
+                    
+                        <i class="sidebar-button-icon fa fa-home" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">홈</span>
+                    </a>
+            </li>
+            
+                <li class="sidebar-button">
+                    
+                        <a class="sidebar-button-link " href="https://panddu.github.io/" target="_blank" rel="noopener" title="판뚜 블로그 바로가기">
+                    
+                        <i class="sidebar-button-icon fa fa-external-link-alt" aria-hidden="true"></i>
+                        <span class="sidebar-button-desc">판뚜 블로그 바로가기</span>
+                    </a>
+            </li>
+            
+        </ul>
+        
+            <ul class="sidebar-buttons">
+            
+        </ul>
+        
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 대형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="2729007176"></ins>
+                         <script>
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                </td>
+            </tr>
+        </table>
+
+        <!--sidebar adsense-->
+        <table id="sidebar-ad-small">
+            <tr>
+                <td align="center">
+                    <!-- 깃헙 사이드바 소형 -->
+                    <ins class="adsbygoogle" style="display:inline-block;width:180px;height:150px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="9168779678"></ins>
+                    <script>
+                      (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</nav>
+
+            
+            <div id="main" data-behavior="2" class="
+                        hasCoverMetaIn
+                        ">
+                
+<article class="post">
+    
+    
+        <div class="post-header main-content-wrap text-left">
+    
+        <h1 class="post-title">
+            백엔드 개발자와 인프라 직무 전향 고민
+        </h1>
+    
+    
+        <div class="post-meta">
+    <time datetime="2026-08-16T21:00:00+09:00">
+	
+		    8월 16, 2026
+    	
+    </time>
+    
+        <span>in </span>
+        
+    <a class="category-link" href="/categories/판뚜/">판뚜</a>, <a class="category-link" href="/categories/판뚜/comms/">comms</a>
+
+
+    
+</div>
+
+    
+</div>
+
+    
+    <div class="post-content markdown">
+        <div class="main-content-wrap">
+            <!-- 깃헙 포스트 -->
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+
+            <div style="margin: 20px 0 30px; padding: 20px 24px; border: 1px solid #349ef3; border-radius: 8px; background: #f0f7ff; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #2c3e50; font-weight: 600;"><br>    이 글의 원본은 <strong>판교뚜벅쵸 블로그(panddu.github.io)</strong>에 게시되어 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/08/backend-and-infra-counsel/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그에서 원문 읽기 →<br>  </a><br></div>
+
+<p>뚜쪽상담소에 접수된 백엔드 개발자와 인프라/DevOps 직무 전향에 대한 질문과 답변입니다.</p>
+<div class="qna-report"><br>  <section class="qna-card"><br>    <ul class="qna-card__qs"><br>      <li class="qna-q" id="qna-hama" data-cat="job"><br>        <div class="qna-q__head"><br>          <div class="qna-q__head-main"><br>            <span class="qna-q__num">183</span><br>            <span class="qna-q__nick">하마</span><br>            <span class="qna-q__cat qna-q__cat--job">취업/진로/학업</span><br>          </div><br>          <div class="qna-q__head-meta"><br>            <span class="qna-q__mbti">INTP</span><br>            <span class="qna-q__sep">·</span><br>            <span class="qna-q__date">2026.08.11</span><br>          </div><br>        </div><br>        <div class="qna-q__text"><br>          안녕하세요! 2년 1개월 정도 경력을 가진 개발자입니다.<br><br>예전부터 유튜브를 꾸준히 보고 있었는데, 이렇게 직접적으로 질문을 드리는 건 처음이네요 ㅎㅎ<br><br>저는 방송 솔루션 업체에서 개발자로 근무하다가 퇴사했고, 현재 이직을 준비하고 있습니다.<br><br>기존에는 Java/Spring 기반 CMS, NRCS 등의 유지보수 및 기능 개발을 주로 했고, Spring Boot 기반 인터페이스 서버 개발, FCM 푸시 시스템 구축, 모바일 앱 개발, 일부 서버 및 인프라 구성 업무도 경험했습니다.<br><br>다만 앞으로의 커리어를 <b>백엔드 개발자 쪽으로 더 깊게 가져갈지, 인프라/클라우드 쪽으로 확장할지</b> 고민이 있습니다.<br><br>현업 채용공고를 보다 보면 AWS 같은 클라우드 경험이나 Docker, Kubernetes, CI/CD 등의 경험을 중요하게 보는 것 같은데, 제가 근무했던 환경은 온프레미스가 대부분이었습니다.<br><br>서버 구축이나 운영에도 일부 참여했지만, 스스로 생각하기에는 개발 업무가 메인이었고 인프라는 곁다리로 경험한 수준이라는 생각이 들어서, 이 경험을 가지고 인프라 직무를 목표로 해도 될지 고민이 됩니다.<br><br>현재까지 주요 경험은 아래와 같습니다.<br><br><em> Java/Spring 기반 CMS·NRCS 유지보수 및 신규 기능 개발<br></em> Controller / Service / DB Query / Front 개발<br><em> Spring Boot 기반 REST API 및 시스템 간 인터페이스 서버 개발<br></em> FCM 기반 모바일 푸시 시스템 설계·개발<br><em> Adobe Premiere Pro CEP 패널 및 CMS 연동<br></em> 신규 모바일 솔루션 설계·개발·배포 참여<br><em> DB 구조 및 관리 UI 개선<br></em> 온프레미스 서버 초기 구축 및 운영 안정화 참여<br>* 고객사 시스템 유지보수 및 장애 대응<br><br>이런 경력을 가진 상황이라면<br><br>1. 백엔드 개발자로 방향을 잡고 인프라 역량을 추가하는 것이 좋을지,<br>2. 아니면 지금부터 클라우드·DevOps 쪽을 공부해서 인프라 직무로 전환을 준비해도 괜찮을지,<br>3. 인프라 쪽을 목표로 한다면 현재 경력에서 어떤 부분을 보완하는 것이 가장 중요할지<br><br>조언을 한번 여쭤보고 싶습니다.<br><br>긴 글 읽어주셔서 감사합니다!<br>        </div><br>        <div class="qna-q__answer"><br>          <span class="qna-q__alabel">📝 답변</span><br>          <span class="qna-q__date">2026.08.16</span><br>          <div class="qna-q__atext"><br>            하마님 반갑습니다. 예전부터 유튜브 꾸준히 봐주셨다니 너무 감사드립니다.<br><br>2년 1개월 정도 경력이시면 아직은 주니어이신데, 사실 2년 차 경력 하나만 가지고 앞으로의 진로를 딱 부러지게 어느 한쪽으로 결정하기는 참 어려운 감이 있습니다. 그래서 지금은 개발이든 인프라든 양쪽 모두 가능성이 활짝 열려 있는 시기라고 생각해요.<br><br>보내주신 이력과 주요 경험을 보니까 확실히 개발자로서 딱딱 떨어지는 굵직한 개발 중심의 요소들이 많으시네요. 제 얇은 경험을 바탕으로 걍 편하게 조언을 드려보자면요.<br><br><b>1. 백엔드로 방향을 잡으신다면: 도메인 이해도가 핵심 무기입니다</b><br>적어주신 주요 경험들이 너무 개발 기술 중심으로만 치우쳐 있는 감이 있는데요. 만약 백엔드 개발자로서 롱런하고 싶으시다면, 여기에 ‘내가 일했던 도메인(방송 솔루션, CMS 등)의 특성을 얼마나 잘 이해하고 비즈니스에 녹여냈는지’를 이력서와 면접에서 적극적으로 어필해 보세요. ‘나는 도메인에 대한 이해도가 높아서 어떤 낯선 도메인의 회사에 가더라도 비즈니스를 빠르게 파악하고 잘해낼 수 있는 사람이다’라는 걸 증명하는 게 정말 중요합니다. 지금 나열하신 기술들은 백엔드 개발자라면 어디서나 대부분 경험하는 것들이기 때문에, 기술 자체만으로는 차별점이 드러나기 어려울 수 있어서 이렇게 말씀드려 봤습니다.<br><br><b>2. 인프라 방향에 대해서는…</b><br>사실 저도 인프라 전문이 아니라 개발자 포지션이다 보니 DevOps나 인프라 직무 자체에 대해 깊게 조언을 드리기는 좀 조심스럽습니다. 하지만 개발자 관점에서 보면, 온프레미스 경험이든 컨테이너 기반 경험이든 본질은 크게 상관이 없다고 생각해요. 요즘은 인프라 레벨이 개발자에게도 그렇게 넘지 못할 거대한 허들이 아니거든요. 물론 회사에서 그 업무를 전담으로 하는 조직은 어디에나 있겠지만, 앞으로 단순 인프라 구축 및 운영 역할에 대해선 존재감이 점점 줄어들지 않을까 조심스레 얘기해 봅니다.<br><br><b>3. 제가 해드릴 수 있는 조언은…</b><br>결국 제가 드릴 수 있는 조언은 백엔드 개발자 방향에 한정해서인데요. ‘기본적인 소프트웨어 개발 역량’과 ‘인프라 레벨의 이해도(온프레미스 운영 경험 등)’를 든든한 기본 베이스로 깔아두는 것입니다. 그리고 그 기본 베이스 위에 ‘내가 원하는 특정 도메인에 대한 특성’을 얹어서 나만의 엣지를 가져가는 것입니다. 이게 장기적으로 개발자로서 성공할 수 있는 가장 확실한 길인 것 같습니다.<br><br>제가 인프라나 DevOps 분야의 전문 경험이 없다 보니 그쪽 전망에 대해 깊이 있는 시각을 전달해 드리기는 조금 조심스럽습니다. 그래서 원하시는 답이 되었을지 잘 모르겠네요.<br><br>퇴사 후 진로에 고민이 많으실 텐데, 본인의 경험들을 잘 융합해서 하마님만의 강력한 무기를 만들어 가시길 바라겠습니다. 항상 응원하겠습니다. 화이팅!<br>          </div><br>        </div><br>      </li><br>    </ul><br>  </section><br></div>
+
+<div style="margin: 40px 0 20px; padding: 20px 24px; border: 1px solid #eaecef; border-radius: 8px; background: #fafbfc; text-align: center;"><br>  <p style="margin: 0 0 10px; font-size: 15px; color: #5d686f;"><br>    더 많은 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.<br>  </p><br>  <a href="https://panddu.github.io/posts/2026/08/backend-and-infra-counsel/" target="_self" style="display: inline-block; padding: 10px 24px; background: #349ef3; color: #ffffff; text-decoration: none; font-weight: 700; border-radius: 6px; font-size: 14px;"><br>    판뚜 블로그(panddu.github.io) 방문하기 →<br>  </a><br></div>
+
+            
+
+        </div>
+    </div>
+    <div id="post-footer" class="post-footer main-content-wrap">
+        <!-- 깃헙 포스트 -->
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">태그</span><br>
+                
+    <a class="tag tag--primary tag--small t-link" href="/tags/comms/">comms</a> <a class="tag tag--primary tag--small t-link" href="/tags/판뚜/">판뚜</a>
+
+            </div>
+        
+
+
+
+
+        <!--밍피디가 커스터마이징 해본 관련 글 영역-->
+        
+        
+            <div class="post-footer-tags">
+                <span class="text-color-light text-small">관련 글</span><br>
+                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/09/panddu/2026-08-09-weaning-and-daycare/" title="완모 아기 단유 팁과 돌 이후 어린이집 등원 고민" rel="bookmark">완모 아기 단유 팁과 돌 이후 어린이집 등원 고민</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/10/02/panddu/2026-10-02-ai-and-ide-necessity/" title="AI 코딩 시대와 IDE의 필요성에 대한 생각" rel="bookmark">AI 코딩 시대와 IDE의 필요성에 대한 생각</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/11/18/panddu/2026-11-18-developer-macbook-and-job-prep/" title="개발자는 왜 맥북을 쓸까? 윈도우 쓰는 취준생의 장비 고민" rel="bookmark">개발자는 왜 맥북을 쓸까? 윈도우 쓰는 취준생의 장비 고민</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/05/31/panddu/2026-05-31-ddugi-first-birthday/" title="뚜기쿤 첫돌 기념 Q&A 🎉" rel="bookmark">뚜기쿤 첫돌 기념 Q&A 🎉</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/02/panddu/2026-08-02-panddu-ai-workflow/" title="Kotlin으로 LLM 연동부터 Whisper 자막 자동화, QnA 분류까지 나의 AI 활용 예시" rel="bookmark">Kotlin으로 LLM 연동부터 Whisper 자막 자동화, QnA 분류까지 나의 AI 활용 예시</a></h3></div></li></ul>
+            </div>
+        
+        <!-- 끝 -->
+
+        
+            <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/23/panddu/2026-08-23-adsense-rejection-diary-2/" data-tooltip="애드고시 리젝당하다 2편 - 수동 색인도 안 될 때의 또 다른 시도" aria-label="이전: 애드고시 리젝당하다 2편 - 수동 색인도 안 될 때의 또 다른 시도">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/12/panddu/2026-08-12-adsense-rejection-diary-1/" data-tooltip="애드고시 리젝당하다 1편" aria-label="다음: 애드고시 리젝당하다 1편">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+        
+
+        <!-- 깃헙 관련글 밑 -->
+        <!--<ins class="adsbygoogle"-->
+             <!--style="display:block"-->
+             <!--data-ad-client="ca-pub-4098225824538946"-->
+             <!--data-ad-slot="4860470205"-->
+             <!--data-ad-format="auto"-->
+             <!--data-full-width-responsive="true"></ins>-->
+        <!--<script>-->
+          <!--(adsbygoogle = window.adsbygoogle || []).push({});-->
+        <!--</script>-->
+        <!--<br>-->
+
+        
+            
+                <div id="disqus_thread">
+    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+            
+        
+    </div>
+</article>
+
+
+
+                <footer id="footer" class="main-content-wrap">
+    <span class="copyrights">
+        Copyrights &copy; 2026 밍피디. All Rights Reserved.
+    </span>
+</footer>
+
+            </div>
+            
+                <div id="bottom-bar" class="post-bottom-bar" data-behavior="2">
+                    <div class="post-actions-wrap">
+    <nav>
+        <ul class="post-actions post-action-nav">
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/23/panddu/2026-08-23-adsense-rejection-diary-2/" data-tooltip="애드고시 리젝당하다 2편 - 수동 색인도 안 될 때의 또 다른 시도" aria-label="이전: 애드고시 리젝당하다 2편 - 수동 색인도 안 될 때의 또 다른 시도">
+                
+                    <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    <span class="hide-xs hide-sm text-small icon-ml">이전</span>
+                </a>
+            </li>
+            <li class="post-action">
+                
+                    
+                    <a class="post-action-btn btn btn--default tooltip--top" href="/2026/08/12/panddu/2026-08-12-adsense-rejection-diary-1/" data-tooltip="애드고시 리젝당하다 1편" aria-label="다음: 애드고시 리젝당하다 1편">
+                
+                    <span class="hide-xs hide-sm text-small icon-mr">다음</span>
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <ul class="post-actions post-action-share">
+        <li class="post-action hide-lg hide-md hide-sm">
+            <a class="post-action-btn btn btn--default btn-open-shareoptions" href="#btn-open-shareoptions" aria-label="공유">
+                <i class="fa fa-share-alt" aria-hidden="true"></i>
+            </a>
+        </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" title="Share on Facebook" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-facebook" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" title="Share on Twitter" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+            
+            
+            <li class="post-action hide-xs">
+                <a class="post-action-btn btn btn--default" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" title="Share on Google+" rel="external nofollow noopener noreferrer">
+                    <i class="fab fa-google-plus" aria-hidden="true"></i>
+                </a>
+            </li>
+        
+        
+            
+                <li class="post-action">
+                    <a class="post-action-btn btn btn--default" href="#disqus_thread">
+                        <i class="fa fa-comment"></i>
+                    </a>
+                </li>
+            
+        
+        <li class="post-action">
+            
+                <a class="post-action-btn btn btn--default" href="#" aria-label="맨위로">
+            
+                <i class="fa fa-list" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+                </div>
+                
+    <div id="share-options-bar" class="share-options-bar" data-behavior="2">
+        <i id="btn-close-shareoptions" class="fa fa-times"></i>
+        <ul class="share-options">
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-facebook" aria-hidden="true"></i><span>Share on Facebook</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://twitter.com/intent/tweet?text=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-twitter" aria-hidden="true"></i><span>Share on Twitter</span>
+                    </a>
+                </li>
+            
+                
+                
+                <li class="share-option">
+                    <a class="share-option-btn" target="_blank" href="https://plus.google.com/share?url=https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/" rel="external nofollow noopener noreferrer">
+                        <i class="fab fa-google-plus" aria-hidden="true"></i><span>Share on Google+</span>
+                    </a>
+                </li>
+            
+        </ul>
+    </div>
+
+
+            
+        </div>
+        
+
+
+    
+        
+    
+
+<div id="about">
+    <div id="about-card">
+        <div id="about-btn-close">
+            <i class="fa fa-times"></i>
+        </div>
+        
+            <img id="about-card-picture" src="/assets/images/profile.png" alt="Author&#39;s picture">
+        
+            <h4 id="about-card-name">밍피디</h4>
+        
+            <div id="about-card-bio"><p>잔망스러운 개발자</p>
+</div>
+        
+        
+            <div id="about-card-job">
+                <i class="fa fa-briefcase"></i>
+                <br>
+                <p>개발자</p>
+
+            </div>
+        
+        
+            <div id="about-card-location">
+                <i class="fa fa-map-marker-alt"></i>
+                <br>
+                판교, 대한민국
+            </div>
+        
+    </div>
+</div>
+
+        
+        
+<div id="cover" style="background-image:url('/assets/images/bg.jpg');"></div>
+        <!--SCRIPTS-->
+<script src="/assets/js/jquery.js"></script>
+<script src="/assets/js/jquery.fancybox.js"></script>
+<script src="/assets/js/thumbs.js"></script>
+<script src="/assets/js/tranquilpeak.js"></script>
+<!--SCRIPTS END-->
+
+    
+        <script>
+             var disqus_config = function () {
+                 this.page.url = 'https://mingpd.github.io/2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/';
+                 
+                    this.page.identifier = '2026/08/16/panddu/2026-08-16-backend-and-infra-counsel/';
+                 
+             };
+            (function() {
+                var d = document, s = d.createElement('script');
+                var disqus_shortname = 'mingpidi';
+                s.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+
+                s.setAttribute('data-timestamp', +new Date());
+                (d.head || d.body).appendChild(s);
+            })();
+        </script>
+    
+
+
+
+    </body>
+</html>
