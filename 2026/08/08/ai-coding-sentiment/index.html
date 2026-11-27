@@ -17,7 +17,7 @@
     
         <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
     
-    <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →  \n\n해외 개발자들 사이에서 일어나는 AI 코딩 회의론과 국내 YouTube의 뜨거운 찬사 사이의 괴리, 그리고 시니어 개발자로서 마주한 본질에 대하여.\n\n\n  목차      1. 어라, 진짜 외국은 비관적인가요? (팩트체크)    2. 해외 개발자들이 AI에 화난 진짜 이유 세 가지    3. 반면에 국내 유튜브는 왜 이렇게 조용할까요?    4. 판뚜의 생각: 그래서 어쩌라는 걸까요?    5. 결론: 조급할 필요 전혀 없습니다  \n\n\n  .toc-box {\n    background: var(--surface, #f9fafb);\n    border: 1px solid var(--line, #e5e7eb);\n    border-radius: 8px;\n    padding: 16px 20px;\n    margin: 24px 0;\n    font-size: 14.5px;\n  }\n  .toc-title {\n    font-weight: bold;\n    margin-top: 0 !important;\n    margin-bottom: 10px !important;\n    color: var(--ink, #1f2937);\n  }\n  .toc-box ul {\n    margin: 0 !important;\n    padding-left: 0 !important;\n    list-style: none !important;\n    list-style-type: none !important;\n  }\n  .toc-box li {\n    margin-bottom: 6px;\n    list-style: none !important;\n  }\n  .toc-box a {\n    color: var(--accent, #5b6cff);\n    text-decoration: none;\n    font-weight: 500;\n  }\n  .toc-box a:hover {\n    text-decoration: underline;\n  }\n  [id] {\n    scroll-margin-top: 90px;\n  }\n\n\n안녕하세요, 판교 뚜벅쵸입니다.\n얼마 전에 제가 올린 AI 워크플로우 영상에 이런 댓글이 달렸더라고요.\n\n“제가 느끼기로는 AI 코딩 관련해서 외국 여론은 비관적으로 바뀐지 꽤 됐는데 (AI 사용하면 안 된다는 주장도 꽤 많음) 한국 유튜브에서는 AI 워크플로우 공유가 대부분인 것 같은 느낌이 드는데 맞나요? AI 어떻게 사용할지 고민 많은데 외국과 한국 여론 차이가 너무 커서 혼란스럽네요.”\n\n댓글을 읽자마자 아차 싶었습니다. 솔직히 저는 이 댓글을 보기 전까지는 해외 여론이 그렇게까지 비관적인 줄은 전혀 몰랐었거든요. 댓글을 보고 뒤늦게 레딧(Reddit)이나 해커뉴스(Hacker News) 같은 글로벌 테크 커뮤니티를 찾아보니까 생각보다 ‘AI 코딩 회의론’에 대한 글들이 꽤 많이 보이더라고요. 그런데 정작 국내 유튜브나 커뮤니티에서는 “Cursor 하나로 하루 만에 서비스 빌드하기” 같은 긍정적이고 신나는 영상들만 주로 보이니까, 시청자분들 입장에서는 충분히 혼란스럽고 괴리감이 들 수 있겠다 싶었습니다. \n이게 단순히 오해인지, 아니면 실제로 외국 분위기가 비관적인 건지, 제 생각과 함께 가볍게 팩트체크를 해보려고 합니다.\n\n🔍 1. 어라, 진짜 외국은 비관적인가요? (팩트체크)결론부터 말씀드리면, 네, 맞습니다. \n해외의 시니어 개발자 커뮤니티나 트위터(X) 등지에서는 약 1년 전부터 AI 코딩 도구에 대한 강한 역풍(Backlash)과 피로감이 꽤 뚜렷하게 관찰되고 있습니다. 단순히 “AI 쓰면 안 된다”라기보다는, “광고나 유튜버들이 찬양하는 것처럼 완벽한 해결책이 아니다”라는 현실적인 회의론이 자리 잡았다고 보는 게 더 정확한 거 같습니다.\n외국 개발자들이 자주 쓰는 용어 중에 ‘AI Slop(AI가 만든 쓰레기 코드)’이나 ‘Vibe Coding(원리도 모르고 느낌으로만 프롬프트를 쳐서 코딩하는 행위)’ 같은 단어들이 유행하는 것도 이런 회의적인 분위기를 보여주는 훌륭한 반증입니다.\n\n😡 2. 해외 개발자들이 AI에 화난 진짜 이유 세 가지해외 개발자들은 왜 그렇게 비관적으로 변했을까요? 뜯어보면 다들 매일 겪는 현실적인 문제들 때문입니다.\n첫째, ‘대충 맞는데 묘하게 틀린 코드’를 고치는 피로감AI 코딩 도구를 써보면 처음엔 진짜 신기합니다. 근데 복잡한 실무 로직이나 레거시 코드가 얽혀있는 환경에서는 AI가 자꾸 그럴싸하지만 미묘하게 틀린 코드를 던집니다.이 쿼리나 조건문을 그대로 붙여넣었다가 버그가 터지면, 이걸 디버깅하느라 들어가는 리소스가 오히려 코드를 처음부터 직접 짤 때보다 더 크게 들 때가 많거든요. 이걸 두고 해외 개발자들은 “AI가 개발 시간을 줄여준 게 아니라, Perpetual Code Review(끝없는 코드 리뷰) 지옥을 선물했다”라고 자조합니다.\n둘째, 전체적인 맥락을 보지 못하는 눈(Context Limit)개발은 단순히 긴 텍스트 파일을 타이핑하는 행위가 아닙니다. 전체 아키텍처, 의존성 관계, 도메인 규칙을 고려해야 하죠. 하지만 AI는 여전히 긴 흐름을 파악하는 데 한계가 뚜렷합니다. 부분적으로는 돌아가지만 전체 프로젝트 구조를 망쳐버리거나, 이미 구현되어 있는 함수를 새로 짜는 중복 코드를 무더기로 양산해내는 일이 비일비재합니다. 이로 인해 코드베이스가 불필요하게 뚱뚱해지고 지저분해지는(Code Bloat) 현상이 발생합니다.\n셋째, 미래 개발자 생태계에 대한 걱정 (주니어 실력 저하)“주니어 개발자들이 초반에 머리 싸매고 에러 로그 보면서 쌓아야 할 내공을 AI 복사-붙여넣기로 넘어가면서, 3~4년 뒤에 깊이 있는 개발을 할 수 있는 개발자가 남지 않게 되는 것 아니냐”는 시스템 붕괴 우려입니다. 실제로 해외에서는 회사들이 주니어 채용을 줄이고 AI로 메꾸려는 움직임까지 보여서, 밥그릇이나 생태계 위기에 대한 거부감도 꽤 큰 몫을 차지하고 있습니다.\n\n📺 3. 반면에 국내 유튜브는 왜 이렇게 조용할까요?이에 비해 국내 유튜브나 소셜 미디어에는 왜 온통 칭찬 일색일까요? \n사실 유튜브라는 미디어의 특성 때문이기도 합니다. 유튜브 영상으로는 “3시간 동안 AI가 만든 쓰레기 코드 붙잡고 디버깅하는 지루한 영상”보다 “5분 만에 크롬 익스텐션 만들어서 배포하는 영상”이 훨씬 잘 팔리기 때문입니다.\n그리고 한국에는 소위 ‘뚝딱 만들어내는’ 빌더(Builder) 문화, 즉 사이드 프로젝트나 빠르게 무언가를 시도해보려는 1인 메이커 문화가 되게 강하잖아요. AI 도구는 이런 가볍고 새로운 걸 처음부터 뚝딱 만들어낼 때는 단점보다 장점이 훨씬 도드라지는 사기적인 성능을 발휘합니다. \n그러다 보니 대규모 협업이나 유지보수를 겪어보지 않은 상태에서 AI를 처음 접한 분들의 환호가 소셜 미디어를 지배하게 되고, 실무에서 느끼는 피로감이나 비관적 시선은 상대적으로 묻히게 되는 게 아닌가 싶습니다.\n\n🚶 4. 판뚜의 생각: 그래서 어쩌라는 걸까요?제 생각을 짤막하게 말씀드리자면, “외국 여론이 비관적이든 호의적이든, 개인 개발자에겐 크게 중요하지 않다”는 것입니다.\n저 역시 매일 AI 워크플로우를 돌리고 있고, 이걸로 엄청난 도움을 받고 있습니다. 하지만 제가 이걸 적극적으로 쓰는 이유는 AI가 너무 완벽해서가 아니라, 제가 필요한 걸 제 속도로 빠르게 만들 수 있어서입니다. \n그저 내가 필요한 기능이나 자동화 툴을 뚝딱뚝딱 만드는 용도라면, 여론의 향방과는 아무 상관없이 AI는 현존하는 최고의 개인 도구입니다.\n다만, 만약 여러분이 ‘실무에서 협업하는 전문 개발자’가 되는 것이 목표라면, 해외 개발자들이 경고하는 우려 지점들은 뼈아프게 받아들여야 합니다.AI가 코드를 짜주니까 나는 기본 개념을 몰라도 된다? 그 순간부터 개발을 하는 게 아니라 AI가 뱉은 코드의 승객이 되는 것과 똑같습니다. 운전대는 내가 쥐어야 하고, AI가 뱉은 코드에 버그가 있거나 비효율이 있을 때 그걸 단번에 짚어내고 수정할 수 있는 탄탄한 기본기가 있어야만 AI를 조종하는 진정한 ‘드라이버’가 될 수 있습니다.\n\n✨ 결론: 조급할 필요 전혀 없습니다결국 AI는 좋은 서브 드라이버일 뿐입니다. 해외에서 비관적 여론이 나온다는 건 AI의 한계를 명확하게 보기 시작했다는 성숙의 신호이기도 합니다.\n그러니 한국 유튜브의 찬사나 해외 커뮤니티의 비관적 의견에 휩쓸려 조급해하실 필요 전혀 없습니다. AI 툴 사용법을 먼저 외우기보다, 그 아래에 있는 기본 기술들의 원리를 한 번 더 뜯어보세요. 그게 결국 나중에 AI를 남들보다 10배 더 잘 다루는 진짜 치트키가 될 거라고 저는 생각합니다.\n오늘도 묵묵히 본인의 길을 걸어가시는 분들을 응원합니다.\n감사합니다.\n\n                                                                                        이 글은 Gemini 3.5 Flash와 함께 작성되었습니다    이 포스팅은 판교 뚜벅쵸의 유튜브 댓글 및 대댓글을 바탕으로 ‘판교 뚜벅쵸 페르소나’를 사전에 분석하여 저 고유의 문체와 생각의 흐름을 반영해 작성되었습니다.\n\n      더 많은 최신 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.        판뚜 블로그(panddu.github.io) 방문하기 →  \n","dateCreated":"2026-08-08T10:04:15+09:00","dateModified":"2026-11-22T18:19:02+09:00","datePublished":"2026-08-08T10:04:15+09:00","description":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →  \n\n해외 개발자들 사이에서 일어나는 AI 코딩 회의론과 국내 YouTube의 뜨거운 찬사 사이의 괴리, 그리고 시니어 개발자로서 마주한 본질에 대하여.","headline":"AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2026/08/08/ai-coding-sentiment/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2026/08/08/ai-coding-sentiment/","keywords":"essay"}</script>
+    <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →  \n\n해외 개발자들 사이에서 일어나는 AI 코딩 회의론과 국내 YouTube의 뜨거운 찬사 사이의 괴리, 그리고 시니어 개발자로서 마주한 본질에 대하여.\n\n\n  목차      1. 어라, 진짜 외국은 비관적인가요? (팩트체크)    2. 해외 개발자들이 AI에 화난 진짜 이유 세 가지    3. 반면에 국내 유튜브는 왜 이렇게 조용할까요?    4. 판뚜의 생각: 그래서 어쩌라는 걸까요?    5. 결론: 조급할 필요 전혀 없습니다  \n\n\n  .toc-box {\n    background: var(--surface, #f9fafb);\n    border: 1px solid var(--line, #e5e7eb);\n    border-radius: 8px;\n    padding: 16px 20px;\n    margin: 24px 0;\n    font-size: 14.5px;\n  }\n  .toc-title {\n    font-weight: bold;\n    margin-top: 0 !important;\n    margin-bottom: 10px !important;\n    color: var(--ink, #1f2937);\n  }\n  .toc-box ul {\n    margin: 0 !important;\n    padding-left: 0 !important;\n    list-style: none !important;\n    list-style-type: none !important;\n  }\n  .toc-box li {\n    margin-bottom: 6px;\n    list-style: none !important;\n  }\n  .toc-box a {\n    color: var(--accent, #5b6cff);\n    text-decoration: none;\n    font-weight: 500;\n  }\n  .toc-box a:hover {\n    text-decoration: underline;\n  }\n  [id] {\n    scroll-margin-top: 90px;\n  }\n\n\n안녕하세요, 판교 뚜벅쵸입니다.\n얼마 전에 제가 올린 AI 워크플로우 영상에 이런 댓글이 달렸더라고요.\n\n“제가 느끼기로는 AI 코딩 관련해서 외국 여론은 비관적으로 바뀐지 꽤 됐는데 (AI 사용하면 안 된다는 주장도 꽤 많음) 한국 유튜브에서는 AI 워크플로우 공유가 대부분인 것 같은 느낌이 드는데 맞나요? AI 어떻게 사용할지 고민 많은데 외국과 한국 여론 차이가 너무 커서 혼란스럽네요.”\n\n댓글을 읽자마자 아차 싶었습니다. 솔직히 저는 이 댓글을 보기 전까지는 해외 여론이 그렇게까지 비관적인 줄은 전혀 몰랐었거든요. 댓글을 보고 뒤늦게 레딧(Reddit)이나 해커뉴스(Hacker News) 같은 글로벌 테크 커뮤니티를 찾아보니까 생각보다 ‘AI 코딩 회의론’에 대한 글들이 꽤 많이 보이더라고요. 그런데 정작 국내 유튜브나 커뮤니티에서는 “Cursor 하나로 하루 만에 서비스 빌드하기” 같은 긍정적이고 신나는 영상들만 주로 보이니까, 시청자분들 입장에서는 충분히 혼란스럽고 괴리감이 들 수 있겠다 싶었습니다. \n이게 단순히 오해인지, 아니면 실제로 외국 분위기가 비관적인 건지, 제 생각과 함께 가볍게 팩트체크를 해보려고 합니다.\n\n🔍 1. 어라, 진짜 외국은 비관적인가요? (팩트체크)결론부터 말씀드리면, 네, 맞습니다. \n해외의 시니어 개발자 커뮤니티나 트위터(X) 등지에서는 약 1년 전부터 AI 코딩 도구에 대한 강한 역풍(Backlash)과 피로감이 꽤 뚜렷하게 관찰되고 있습니다. 단순히 “AI 쓰면 안 된다”라기보다는, “광고나 유튜버들이 찬양하는 것처럼 완벽한 해결책이 아니다”라는 현실적인 회의론이 자리 잡았다고 보는 게 더 정확한 거 같습니다.\n외국 개발자들이 자주 쓰는 용어 중에 ‘AI Slop(AI가 만든 쓰레기 코드)’이나 ‘Vibe Coding(원리도 모르고 느낌으로만 프롬프트를 쳐서 코딩하는 행위)’ 같은 단어들이 유행하는 것도 이런 회의적인 분위기를 보여주는 훌륭한 반증입니다.\n\n😡 2. 해외 개발자들이 AI에 화난 진짜 이유 세 가지해외 개발자들은 왜 그렇게 비관적으로 변했을까요? 뜯어보면 다들 매일 겪는 현실적인 문제들 때문입니다.\n첫째, ‘대충 맞는데 묘하게 틀린 코드’를 고치는 피로감AI 코딩 도구를 써보면 처음엔 진짜 신기합니다. 근데 복잡한 실무 로직이나 레거시 코드가 얽혀있는 환경에서는 AI가 자꾸 그럴싸하지만 미묘하게 틀린 코드를 던집니다.이 쿼리나 조건문을 그대로 붙여넣었다가 버그가 터지면, 이걸 디버깅하느라 들어가는 리소스가 오히려 코드를 처음부터 직접 짤 때보다 더 크게 들 때가 많거든요. 이걸 두고 해외 개발자들은 “AI가 개발 시간을 줄여준 게 아니라, Perpetual Code Review(끝없는 코드 리뷰) 지옥을 선물했다”라고 자조합니다.\n둘째, 전체적인 맥락을 보지 못하는 눈(Context Limit)개발은 단순히 긴 텍스트 파일을 타이핑하는 행위가 아닙니다. 전체 아키텍처, 의존성 관계, 도메인 규칙을 고려해야 하죠. 하지만 AI는 여전히 긴 흐름을 파악하는 데 한계가 뚜렷합니다. 부분적으로는 돌아가지만 전체 프로젝트 구조를 망쳐버리거나, 이미 구현되어 있는 함수를 새로 짜는 중복 코드를 무더기로 양산해내는 일이 비일비재합니다. 이로 인해 코드베이스가 불필요하게 뚱뚱해지고 지저분해지는(Code Bloat) 현상이 발생합니다.\n셋째, 미래 개발자 생태계에 대한 걱정 (주니어 실력 저하)“주니어 개발자들이 초반에 머리 싸매고 에러 로그 보면서 쌓아야 할 내공을 AI 복사-붙여넣기로 넘어가면서, 3~4년 뒤에 깊이 있는 개발을 할 수 있는 개발자가 남지 않게 되는 것 아니냐”는 시스템 붕괴 우려입니다. 실제로 해외에서는 회사들이 주니어 채용을 줄이고 AI로 메꾸려는 움직임까지 보여서, 밥그릇이나 생태계 위기에 대한 거부감도 꽤 큰 몫을 차지하고 있습니다.\n\n📺 3. 반면에 국내 유튜브는 왜 이렇게 조용할까요?이에 비해 국내 유튜브나 소셜 미디어에는 왜 온통 칭찬 일색일까요? \n사실 유튜브라는 미디어의 특성 때문이기도 합니다. 유튜브 영상으로는 “3시간 동안 AI가 만든 쓰레기 코드 붙잡고 디버깅하는 지루한 영상”보다 “5분 만에 크롬 익스텐션 만들어서 배포하는 영상”이 훨씬 잘 팔리기 때문입니다.\n그리고 한국에는 소위 ‘뚝딱 만들어내는’ 빌더(Builder) 문화, 즉 사이드 프로젝트나 빠르게 무언가를 시도해보려는 1인 메이커 문화가 되게 강하잖아요. AI 도구는 이런 가볍고 새로운 걸 처음부터 뚝딱 만들어낼 때는 단점보다 장점이 훨씬 도드라지는 사기적인 성능을 발휘합니다. \n그러다 보니 대규모 협업이나 유지보수를 겪어보지 않은 상태에서 AI를 처음 접한 분들의 환호가 소셜 미디어를 지배하게 되고, 실무에서 느끼는 피로감이나 비관적 시선은 상대적으로 묻히게 되는 게 아닌가 싶습니다.\n\n🚶 4. 판뚜의 생각: 그래서 어쩌라는 걸까요?제 생각을 짤막하게 말씀드리자면, “외국 여론이 비관적이든 호의적이든, 개인 개발자에겐 크게 중요하지 않다”는 것입니다.\n저 역시 매일 AI 워크플로우를 돌리고 있고, 이걸로 엄청난 도움을 받고 있습니다. 하지만 제가 이걸 적극적으로 쓰는 이유는 AI가 너무 완벽해서가 아니라, 제가 필요한 걸 제 속도로 빠르게 만들 수 있어서입니다. \n그저 내가 필요한 기능이나 자동화 툴을 뚝딱뚝딱 만드는 용도라면, 여론의 향방과는 아무 상관없이 AI는 현존하는 최고의 개인 도구입니다.\n다만, 만약 여러분이 ‘실무에서 협업하는 전문 개발자’가 되는 것이 목표라면, 해외 개발자들이 경고하는 우려 지점들은 뼈아프게 받아들여야 합니다.AI가 코드를 짜주니까 나는 기본 개념을 몰라도 된다? 그 순간부터 개발을 하는 게 아니라 AI가 뱉은 코드의 승객이 되는 것과 똑같습니다. 운전대는 내가 쥐어야 하고, AI가 뱉은 코드에 버그가 있거나 비효율이 있을 때 그걸 단번에 짚어내고 수정할 수 있는 탄탄한 기본기가 있어야만 AI를 조종하는 진정한 ‘드라이버’가 될 수 있습니다.\n\n✨ 결론: 조급할 필요 전혀 없습니다결국 AI는 좋은 서브 드라이버일 뿐입니다. 해외에서 비관적 여론이 나온다는 건 AI의 한계를 명확하게 보기 시작했다는 성숙의 신호이기도 합니다.\n그러니 한국 유튜브의 찬사나 해외 커뮤니티의 비관적 의견에 휩쓸려 조급해하실 필요 전혀 없습니다. AI 툴 사용법을 먼저 외우기보다, 그 아래에 있는 기본 기술들의 원리를 한 번 더 뜯어보세요. 그게 결국 나중에 AI를 남들보다 10배 더 잘 다루는 진짜 치트키가 될 거라고 저는 생각합니다.\n오늘도 묵묵히 본인의 길을 걸어가시는 분들을 응원합니다.\n감사합니다.\n\n                                                                                        이 글은 Gemini 3.5 Flash와 함께 작성되었습니다    이 포스팅은 판교 뚜벅쵸의 유튜브 댓글 및 대댓글을 바탕으로 ‘판교 뚜벅쵸 페르소나’를 사전에 분석하여 저 고유의 문체와 생각의 흐름을 반영해 작성되었습니다.\n\n      더 많은 최신 글과 댓글 소통은 판뚜 블로그에서 확인하실 수 있습니다.        판뚜 블로그(panddu.github.io) 방문하기 →  \n","dateCreated":"2026-08-08T10:04:15+09:00","dateModified":"2026-11-22T22:00:10+09:00","datePublished":"2026-08-08T10:04:15+09:00","description":"      이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →  \n\n해외 개발자들 사이에서 일어나는 AI 코딩 회의론과 국내 YouTube의 뜨거운 찬사 사이의 괴리, 그리고 시니어 개발자로서 마주한 본질에 대하여.","headline":"AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2026/08/08/ai-coding-sentiment/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2026/08/08/ai-coding-sentiment/","keywords":"essay"}</script>
     <meta name="description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →    해외 개발자들 사이에서 일어나는 AI 코딩 회의론과 국내 YouTube의 뜨거운 찬사 사이의 괴리, 그리고 시니어 개발자로서 마주한 본질에 대하여.">
 <meta name="keywords" content="essay">
 <meta property="og:type" content="blog">
@@ -26,7 +26,7 @@
 <meta property="og:site_name" content="밍피디의 개발노트">
 <meta property="og:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →    해외 개발자들 사이에서 일어나는 AI 코딩 회의론과 국내 YouTube의 뜨거운 찬사 사이의 괴리, 그리고 시니어 개발자로서 마주한 본질에 대하여.">
 <meta property="og:locale" content="ko">
-<meta property="og:updated_time" content="2026-11-22T09:19:02.726Z">
+<meta property="og:updated_time" content="2026-11-22T13:00:10.514Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AI 코딩, 외국에선 비관적이라는데 정말 그럴까요?">
 <meta name="twitter:description" content="이 글의 원본은 판교뚜벅쵸 블로그(panddu.github.io)에 게시되어 있습니다.    원문 보러 가기 →    해외 개발자들 사이에서 일어나는 AI 코딩 회의론과 국내 YouTube의 뜨거운 찬사 사이의 괴리, 그리고 시니어 개발자로서 마주한 본질에 대하여.">
@@ -41,14 +41,8 @@
     
     
 
-    <!-- adsense -->
-    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <script>
-      (adsbygoogle = window.adsbygoogle || []).push({
-                                                      google_ad_client: "ca-pub-4098225824538946",
-                                                      enable_page_level_ads: true
-                                                    });
-    </script>
+    <!-- adsense: 오리지널 정준 포스트(!page.canonical)에서만 로드 -->
+    
 
     <!-- adfit -->
     <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
@@ -156,31 +150,7 @@
         </ul>
         
 
-        <!--sidebar adsense-->
-        <table id="sidebar-ad">
-            <tr>
-                <td align="center">
-                    <!-- 깃헙 사이드바 대형 -->
-                    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="2729007176"></ins>
-                         <script>
-                        (adsbygoogle = window.adsbygoogle || []).push({});
-                        </script>
-                </td>
-            </tr>
-        </table>
-
-        <!--sidebar adsense-->
-        <table id="sidebar-ad-small">
-            <tr>
-                <td align="center">
-                    <!-- 깃헙 사이드바 소형 -->
-                    <ins class="adsbygoogle" style="display:inline-block;width:180px;height:150px" data-ad-client="ca-pub-4098225824538946" data-ad-slot="9168779678"></ins>
-                    <script>
-                      (adsbygoogle = window.adsbygoogle || []).push({});
-                    </script>
-                </td>
-            </tr>
-        </table>
+        
 
     </div>
 </nav>
@@ -221,11 +191,7 @@
     
     <div class="post-content markdown">
         <div class="main-content-wrap">
-            <!-- 깃헙 포스트 -->
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>
-              (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
+            
 
             <div style="margin: 15px 0 20px; padding: 14px 18px; border: 1px solid #349ef3; border-radius: 8px; background: #f0f7ff;"><br>  <p style="margin: 0; font-size: 14px; color: #2c3e50; line-height: 1.5;"><br>    이 글의 원본은 <strong>판교뚜벅쵸 블로그(panddu.github.io)</strong>에 게시되어 있습니다.<br>    <a href="https://panddu.github.io/posts/2026/08/ai-coding-sentiment/" target="_self" style="margin-left: 8px; color: #349ef3; font-weight: 700; text-decoration: underline;">원문 보러 가기 →</a><br>  </p><br></div>
 
@@ -310,14 +276,12 @@
 
             
 
+
+            
         </div>
     </div>
     <div id="post-footer" class="post-footer main-content-wrap">
-        <!-- 깃헙 포스트 -->
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4098225824538946" data-ad-slot="7955259608" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        <script>
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
+        
 
         
             <div class="post-footer-tags">
@@ -336,7 +300,7 @@
         
             <div class="post-footer-tags">
                 <span class="text-color-light text-small">관련 글</span><br>
-                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/11/16/a-letter-from-junior-about-ide-and-scale/" title="“저희 프로젝트 규모가 너무 작은가요?” IDE 스크린타임 영상 후 받은 메일 한 통" rel="bookmark">“저희 프로젝트 규모가 너무 작은가요?” IDE 스크린타임 영상 후 받은 메일 한 통</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/03/ai-and-basic-skills/" title="AI는 너무 빠른데 기본기는 조급하고.. 무엇을 더 해야 할까요?" rel="bookmark">AI는 너무 빠른데 기본기는 조급하고.. 무엇을 더 해야 할까요?</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/09/28/ai-coding-language-and-developer-future/" title 어차피 ai가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷" 댓글을 보고" rel="bookmark">"어차피 AI가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷" 댓글을 보고</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/09/27/baby-meal-planner-kotlin/" title="복직 앞두고 Kotlin한테 육아 도우미 시킨 개발자 엄마의 사연 (feat. JetBrains)" rel="bookmark">복직 앞두고 Kotlin한테 육아 도우미 시킨 개발자 엄마의 사연 (feat. JetBrains)</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/11/01/can-developers-skip-coding/" title 개발 지식은 높은데 코딩을 아예 못 한다?" 뽑는다 vs 안 뽑는다" rel="bookmark">"개발 지식은 높은데 코딩을 아예 못 한다?" 뽑는다 vs 안 뽑는다</a></h3></div></li></ul>
+                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/11/16/a-letter-from-junior-about-ide-and-scale/" title="“저희 프로젝트 규모가 너무 작은가요?” IDE 스크린타임 영상 후 받은 메일 한 통" rel="bookmark">“저희 프로젝트 규모가 너무 작은가요?” IDE 스크린타임 영상 후 받은 메일 한 통</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/08/03/ai-and-basic-skills/" title="AI는 너무 빠른데 기본기는 조급하고.. 무엇을 더 해야 할까요?" rel="bookmark">AI는 너무 빠른데 기본기는 조급하고.. 무엇을 더 해야 할까요?</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/09/28/ai-coding-language-and-developer-future/" title 어차피 ai가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷" 댓글을 보고" rel="bookmark">"어차피 AI가 다 짤 텐데 코틀린이 뭔 상관? 님 밥통 5년 컷" 댓글을 보고</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/11/06/ai-salary-appraisal/" title="AI가 내 커밋 1,100개와 에이전트 기록을 털어 연봉을 감정했다" rel="bookmark">AI가 내 커밋 1,100개와 에이전트 기록을 털어 연봉을 감정했다</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2026/09/27/baby-meal-planner-kotlin/" title="복직 앞두고 Kotlin한테 육아 도우미 시킨 개발자 엄마의 사연 (feat. JetBrains)" rel="bookmark">복직 앞두고 Kotlin한테 육아 도우미 시킨 개발자 엄마의 사연 (feat. JetBrains)</a></h3></div></li></ul>
             </div>
         
         <!-- 끝 -->

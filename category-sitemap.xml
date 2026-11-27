@@ -8,6 +8,20 @@
     </url>
 
     <url>
+        <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/%EC%86%8C%EC%86%8C%ED%95%9C-%ED%8C%81/</loc>
+        <lastmod>2026-11-27T12:10:45.365Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/</loc>
+        <lastmod>2026-11-27T12:10:45.365Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
         <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/%EC%9E%91%EC%97%85%EC%8B%A4/</loc>
         <lastmod>2026-11-22T13:00:10.519Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -15,43 +29,64 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/</loc>
-        <lastmod>2026-11-22T13:00:10.519Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.2</priority>
-    </url>
-
-    <url>
-        <loc>https://mingpd.github.io/categories/essay/</loc>
-        <lastmod>2026-11-22T13:00:10.509Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.2</priority>
-    </url>
-
-    <url>
         <loc>https://mingpd.github.io/categories/comms/</loc>
-        <lastmod>2026-11-22T09:19:02.729Z</lastmod>
+        <lastmod>2026-11-22T13:00:10.517Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>
     </url>
 
     <url>
         <loc>https://mingpd.github.io/categories/daily/</loc>
-        <lastmod>2026-11-22T09:19:02.728Z</lastmod>
+        <lastmod>2026-11-22T13:00:10.516Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>
     </url>
 
     <url>
         <loc>https://mingpd.github.io/categories/tech/</loc>
-        <lastmod>2026-11-22T09:19:02.728Z</lastmod>
+        <lastmod>2026-11-22T13:00:10.515Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/categories/essay/</loc>
+        <lastmod>2026-11-22T13:00:10.515Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>
     </url>
 
     <url>
         <loc>https://mingpd.github.io/categories/review/</loc>
-        <lastmod>2026-11-22T09:19:02.723Z</lastmod>
+        <lastmod>2026-11-22T13:00:10.512Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/%EC%8B%A0%EA%B8%B0%EC%88%A0/</loc>
+        <lastmod>2026-07-31T12:18:43.900Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/%EB%A9%B4%EC%A0%91%EC%A4%80%EB%B9%84/</loc>
+        <lastmod>2026-07-31T12:18:43.899Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/ionic/</loc>
+        <lastmod>2026-07-31T12:18:43.898Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/categories/%EA%B0%9C%EB%B0%9C/hexo/</loc>
+        <lastmod>2026-07-31T12:18:43.895Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>
     </url>
