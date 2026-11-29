@@ -3,8 +3,22 @@
 
 
     <url>
+        <loc>https://mingpd.github.io/tags/%EA%B4%91%EA%B3%A0%EC%B2%B4/</loc>
+        <lastmod>2026-11-29T13:00:26.380Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
         <loc>https://mingpd.github.io/tags/%EC%8A%A4%ED%8C%B8%EC%B2%B4/</loc>
-        <lastmod>2026-11-27T12:10:45.365Z</lastmod>
+        <lastmod>2026-11-29T13:00:26.380Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/tags/essay/</loc>
+        <lastmod>2026-11-29T13:00:26.378Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>
     </url>
@@ -19,13 +33,6 @@
     <url>
         <loc>https://mingpd.github.io/tags/%EC%9C%A0%EB%8B%88%EC%BD%94%EB%93%9C/</loc>
         <lastmod>2026-11-27T12:10:45.365Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.2</priority>
-    </url>
-
-    <url>
-        <loc>https://mingpd.github.io/tags/%EA%B4%91%EA%B3%A0%EC%B2%B4/</loc>
-        <lastmod>2026-11-22T13:00:10.519Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>
     </url>
@@ -46,13 +53,6 @@
 
     <url>
         <loc>https://mingpd.github.io/tags/tech/</loc>
-        <lastmod>2026-11-22T13:00:10.515Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.2</priority>
-    </url>
-
-    <url>
-        <loc>https://mingpd.github.io/tags/essay/</loc>
         <lastmod>2026-11-22T13:00:10.515Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>

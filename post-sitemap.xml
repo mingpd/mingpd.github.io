@@ -8,16 +8,24 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/04/09/develop/unicode-hangle/</loc>
-        <lastmod>2026-11-27T12:10:45.365Z</lastmod>
+        <loc>https://mingpd.github.io/2019/04/18/workroom/spammaker/</loc>
+        <lastmod>2026-11-29T13:00:26.380Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
 
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/04/18/workroom/spammaker/</loc>
-        <lastmod>2026-11-22T13:00:10.519Z</lastmod>
+        <loc>https://mingpd.github.io/2026/11/29/ai-developer-doom-comments/</loc>
+        <lastmod>2026-11-29T13:00:26.378Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://mingpd.github.io/2019/04/09/develop/unicode-hangle/</loc>
+        <lastmod>2026-11-27T12:10:45.365Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
 
@@ -104,7 +112,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2026/08/23/adsense-rejection-diary-2/</loc>
+        <loc>https://mingpd.github.io/2026/08/12/adsense-rejection-diary-1/</loc>
         <lastmod>2026-11-22T13:00:10.513Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -112,7 +120,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2026/08/12/adsense-rejection-diary-1/</loc>
+        <loc>https://mingpd.github.io/2026/08/23/adsense-rejection-diary-2/</loc>
         <lastmod>2026-11-22T13:00:10.513Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -160,7 +168,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2026/11/06/ai-salary-appraisal/</loc>
+        <loc>https://mingpd.github.io/2026/11/01/can-developers-skip-coding/</loc>
         <lastmod>2026-11-22T13:00:10.511Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -168,7 +176,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2026/11/01/can-developers-skip-coding/</loc>
+        <loc>https://mingpd.github.io/2026/11/06/ai-salary-appraisal/</loc>
         <lastmod>2026-11-22T13:00:10.511Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -216,7 +224,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/07/04/workroom/python-beginner-3/</loc>
+        <loc>https://mingpd.github.io/2019/07/01/workroom/python-beginner-2/</loc>
         <lastmod>2026-07-31T12:18:43.906Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -224,7 +232,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/07/01/workroom/python-beginner-2/</loc>
+        <loc>https://mingpd.github.io/2019/07/04/workroom/python-beginner-3/</loc>
         <lastmod>2026-07-31T12:18:43.906Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -280,7 +288,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/08/06/develop/ionic-3/</loc>
+        <loc>https://mingpd.github.io/2019/03/12/develop/java-checked-to-unchecked/</loc>
         <lastmod>2026-07-31T12:18:43.898Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -288,7 +296,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/03/12/develop/java-checked-to-unchecked/</loc>
+        <loc>https://mingpd.github.io/2019/08/06/develop/ionic-3/</loc>
         <lastmod>2026-07-31T12:18:43.898Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -344,7 +352,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/05/15/develop/ionic-1/</loc>
+        <loc>https://mingpd.github.io/2019/05/20/develop/gradle-querydsl/</loc>
         <lastmod>2026-07-31T12:18:43.896Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -352,7 +360,7 @@
     </url>
 
     <url>
-        <loc>https://mingpd.github.io/2019/05/20/develop/gradle-querydsl/</loc>
+        <loc>https://mingpd.github.io/2019/05/15/develop/ionic-1/</loc>
         <lastmod>2026-07-31T12:18:43.896Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
