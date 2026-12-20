@@ -17,6 +17,8 @@
     
         <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
     
+    
+    
     <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"\n\nselect box를 다루는 방법을 알아봅니다. 여러개를 선택할 수 있는 Multiple Selection을 알아봅니다.아래와 같은 화면 입니다.\nion-select자세한 사항은 이 문서를 참고해주세요. Multiple-Selection아래 코드 처럼 ion-select를 설정해주는데요. 제 경우 요일을 고르는 선택지가 필요해서 아래처럼 코딩했습니다.\n123456789&lt;ion-select multiple=\"true\" cancelText=\"취소\" okText=\"선택\" [(ngModel)]=\"dayOfWeek\"&gt;   &lt;ion-select-option value=\"0\"&gt;일&lt;/ion-select-option&gt;   &lt;ion-select-option value=\"1\"&gt;월&lt;/ion-select-option&gt;   &lt;ion-select-option value=\"2\"&gt;화&lt;/ion-select-option&gt;   &lt;ion-select-option value=\"3\"&gt;수&lt;/ion-select-option&gt;   &lt;ion-select-option value=\"4\"&gt;목&lt;/ion-select-option&gt;   &lt;ion-select-option value=\"5\"&gt;금&lt;/ion-select-option&gt;   &lt;ion-select-option value=\"6\"&gt;토&lt;/ion-select-option&gt; &lt;/ion-select&gt;\n위 코드의 [(ngModel)]=”dayOfWeek” 이부분 때문에 삽질을 많이 했습니다. 과연 저기에 어떤 값이 들어가야 할지 때문이죠.\n1234export class AlarmDetailComponent implements AfterViewInit &#123;  // .. 중략  dayOfWeek: (number | string)[] = ['0', '1', '2', '3', '4', '5', '6'];  // .. 후략 ..\n이렇게 string의 배열로 넣으면 됩니다. 제가 웹에 대한 지식이 얕아서 그런지 이거 몰라서 한참 해맸네요.예를들어, [‘1’, ‘3’, ‘5’] 이면 월수금 입니다.\n마치며가끔은 너무 어이없는 부분에서 삽질을 하기도 합니다.Multiple-Selection에서 더 많은 것들을 확인 할 수 있습니다.","dateCreated":"2019-08-06T16:21:17+09:00","dateModified":"2026-07-31T21:18:43+09:00","datePublished":"2019-08-06T16:21:17+09:00","description":"select box를 다루는 방법을 알아봅니다.여러개를 선택할 수 있는 Multiple Selection을 알아봅니다.","headline":"ionic, ion-select 사용하기","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2019/08/06/develop/ionic-3/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2019/08/06/develop/ionic-3/","keywords":"ionic"}</script>
     <meta name="description" content="select box를 다루는 방법을 알아봅니다.여러개를 선택할 수 있는 Multiple Selection을 알아봅니다.">
 <meta name="keywords" content="ionic">
@@ -57,7 +59,6 @@
     <!-- adfit -->
     <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
 
-    
     
       <link rel="canonical" href="https://mingpd.github.io/2019/08/06/develop/ionic-3/">
     
@@ -289,7 +290,7 @@
         
             <div class="post-footer-tags">
                 <span class="text-color-light text-small">관련 글</span><br>
-                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-2/" title="ionic, 내비게이션 및 모달뷰 구성" rel="bookmark">ionic, 내비게이션 및 모달뷰 구성</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-1/" title="ionic framework, 소개 및 프로젝트 생성" rel="bookmark">ionic framework, 소개 및 프로젝트 생성</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/08/06/develop/ionic-4/" title="ionic, local notification 사용하기" rel="bookmark">ionic, local notification 사용하기</a></h3></div></li></ul>
+                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-2/" title="ionic, 내비게이션 및 모달뷰 구성" rel="bookmark">ionic, 내비게이션 및 모달뷰 구성</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/08/06/develop/ionic-4/" title="ionic, local notification 사용하기" rel="bookmark">ionic, local notification 사용하기</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-1/" title="ionic framework, 소개 및 프로젝트 생성" rel="bookmark">ionic framework, 소개 및 프로젝트 생성</a></h3></div></li></ul>
             </div>
         
         <!-- 끝 -->

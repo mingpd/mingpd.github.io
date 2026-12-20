@@ -17,6 +17,8 @@
     
         <link rel="alternate" type="application/atom+xml" title="RSS" href="/feed.xml">
     
+    
+    
     <script type="application/ld+json">{"@context":"http://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"밍피디","sameAs":[],"image":"profile.png"},"articleBody":"\n\n로컬 푸시 노티를 다루는 방법을 알아봅니다.알람 설정 등에서 사용할 수 있는 기능입니다.\n\nLocal Notifications자세한 사항은 이 문서를 참고해주세요. Local Notifications우선 플러그인을 설치해야 합니다.\n12$ ionic cordova plugin add cordova-plugin-local-notification$ npm install @ionic-native/local-notifications\nAppModule.ts에 아래처럼 의존성을 넣어주도록 합시다.12345678910111213141516//.. 여러 import들 생략import &#123;LocalNotifications&#125; from '@ionic-native/local-notifications/ngx';@NgModule(&#123;  declarations: [AppComponent],  imports: [    // 생략  ],  providers: [    // 필요한 의존성들 알아서 잘,,    LocalNotifications,  ],  bootstrap: [AppComponent],&#125;)export class AppModule &#123;&#125;LocalNotifications를 이용하여 스케쥴을 설정하게 됩니다. 참고로 이놈은 cordova 플러그인 문서를 참고하시면 좋습니다.cordova-plugin-local-notifications\n1234567891011121314151617181920212223242526272829303132@Injectable(&#123;  providedIn: 'root',&#125;)export class NotificationService &#123;  constructor(private localNotifications: LocalNotifications) &#123;    this.localNotifications.schedule(&#123;      // 참고로 아이디를 지정해주지 않으면 특정 기본값으로 들어가는것 같음,      // 따라서 여러 알람을 설정하려면 반드시 id를 구분해서 넣도록 하자.      id: 1,      title: '푸시 제목',      text: '푸시 본문,, 몇줄까지 되는지는 잘 모르겠음',      trigger: &#123;every: &#123;hour: 7, minute: 20, weekday: 0&#125;&#125;, // weekday는 0 ~ 6 (일월화수목금토)      foreground: true, // 앱이 켜져있을때도 상단 바에 푸시를 받을지 말지    &#125;);  &#125;  cancel(): void &#123;    // 앱에 있는 모든 알림 삭제    this.localNotifications.cancel(1, function() &#123;        // optional callback    &#125;);    // 앱에 있는 모든 알림 삭제    this.localNotifications.cancelAll(function() &#123;        // optional callback    &#125;);    // cancel 말고 clear도 있는데 무슨차이인지 정확히 모르겠음,, 무튼 cancel쓰면 멈추긴 한다는거...    // this.localNotifications.clear(1);    // this.localNotifications.clearAll();  &#125;&#125;\n주석에 설명을 다 달아두었습니다. 생각보다 별거 아닌건데 이게 weekday 값이 어떻게 들어가는 건지 몰라서 매우 삽질했네요.\n마치며개인적으로 ionic 문서가 별로 맘에 안듭니다. 대충 써있고 세세한부분이 안써있어서요.아님 그냥 제 html 컴포넌트 관련 지식이 얕아서 일수도 있습니다. weekday 때문에 이렇게 삽질할 줄은..\nLocal Notificationscordova-plugin-local-notifications","dateCreated":"2019-08-06T16:31:17+09:00","dateModified":"2026-07-31T21:18:43+09:00","datePublished":"2019-08-06T16:31:17+09:00","description":"로컬 푸시 노티를 다루는 방법을 알아봅니다.알람 설정 등에서 사용할 수 있는 기능입니다.","headline":"ionic, local notification 사용하기","image":[],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mingpd.github.io/2019/08/06/develop/ionic-4/"},"publisher":{"@type":"Organization","name":"밍피디","sameAs":[],"image":"profile.png","logo":{"@type":"ImageObject","url":"profile.png"}},"url":"https://mingpd.github.io/2019/08/06/develop/ionic-4/","keywords":"ionic"}</script>
     <meta name="description" content="로컬 푸시 노티를 다루는 방법을 알아봅니다.알람 설정 등에서 사용할 수 있는 기능입니다.">
 <meta name="keywords" content="ionic">
@@ -55,7 +57,6 @@
     <!-- adfit -->
     <script type="text/javascript" src="//t1.daumcdn.net/adfit/static/ad.min.js" async></script>
 
-    
     
       <link rel="canonical" href="https://mingpd.github.io/2019/08/06/develop/ionic-4/">
     
@@ -289,7 +290,7 @@
         
             <div class="post-footer-tags">
                 <span class="text-color-light text-small">관련 글</span><br>
-                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-2/" title="ionic, 내비게이션 및 모달뷰 구성" rel="bookmark">ionic, 내비게이션 및 모달뷰 구성</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-1/" title="ionic framework, 소개 및 프로젝트 생성" rel="bookmark">ionic framework, 소개 및 프로젝트 생성</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/08/06/develop/ionic-3/" title="ionic, ion-select 사용하기" rel="bookmark">ionic, ion-select 사용하기</a></h3></div></li></ul>
+                <ul class="popular-posts"><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-2/" title="ionic, 내비게이션 및 모달뷰 구성" rel="bookmark">ionic, 내비게이션 및 모달뷰 구성</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/08/06/develop/ionic-3/" title="ionic, ion-select 사용하기" rel="bookmark">ionic, ion-select 사용하기</a></h3></div></li><li class="popular-posts-item"><div class="popular-posts-title"><h3><a href="/2019/05/15/develop/ionic-1/" title="ionic framework, 소개 및 프로젝트 생성" rel="bookmark">ionic framework, 소개 및 프로젝트 생성</a></h3></div></li></ul>
             </div>
         
         <!-- 끝 -->
